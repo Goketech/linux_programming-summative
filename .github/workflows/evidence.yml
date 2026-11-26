@@ -1,0 +1,39 @@
+name: evidence
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  linux-x86_64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nasm gdb strace ltrace valgrind \
+               python3-dev python3-setuptools file procps
+          # ThreadSanitizer needs <= 28 bits of mmap ASLR entropy on 24.04 kernels
+          sudo sysctl vm.mmap_rnd_bits=28
+      - name: Clean build with zero warnings
+        working-directory: summative_project
+        run: |
+          make clean
+          make all 2>&1 | tee build_log.txt
+          ! grep -i "warning:" build_log.txt
+      - name: Tests
+        working-directory: summative_project
+        run: make test 2>&1 | tee test_log.txt
+      - name: Evidence
+        working-directory: summative_project
+        run: |
+          make evidence
+          cp build_log.txt test_log.txt evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence
+          path: |
+            summative_project/evidence
+            summative_project/p1_elf/program
+            summative_project/p1_elf/program_debug
+            summative_project/p1_elf/program_unstripped

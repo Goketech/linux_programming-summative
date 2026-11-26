@@ -1,0 +1,15 @@
+build/
+*.o
+*.so
+__pycache__/
+*.egg-info/
+summative_project/p2_asm/sensor
+summative_project/p4_threads/library
+summative_project/p4_threads/library_tsan
+summative_project/p5_tcp/server
+summative_project/p5_tcp/client
+summative_project/p5_tcp/server_tsan
+summative_project/p5_tcp/registrations.txt
+summative_project/p1_elf/program_unstripped
+summative_project/report/_build/
+.DS_Store
