@@ -14,13 +14,22 @@ break process_transactions
 break program.c:90 if i == 2
 info breakpoints
 
-echo \n===== Run -> stop at _start (ELF entry point, before libc init) =====\n
+echo \n===== Run -> first stop: _start of the DYNAMIC LOADER (ld-linux-x86-64.so.2) =====\n
+echo -- 'break _start' matched two locations: ld.so's _start and the program's _start.\n
+echo -- The kernel jumps to the INTERP (ld.so) entry first, so this one is hit first.\n
 run
 info registers rip rsp
-x/6i $pc
-echo \n-- At _start the stack holds argc / argv / envp prepared by the kernel:\n
+x/3i $pc
+info sharedlibrary
+
+echo \n===== continue -> second stop: _start of OUR program (entry point 0x1140 + PIE base) =====\n
+continue
+info registers rip rsp rdx
+x/13i $pc
+echo \n-- At the program's _start the stack holds argc, argv[0], NULL, envp[0] ... (set up by the kernel):\n
 x/4gx $rsp
-bt
+x/s *(char **)($rsp + 8)
+info proc mappings
 
 echo \n===== continue -> main =====\n
 continue

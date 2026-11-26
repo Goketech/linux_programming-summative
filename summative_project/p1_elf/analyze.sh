@@ -44,8 +44,8 @@ echo "== Part C: strace"
 run C1_strace_terminal.txt    script -qec "strace -o $OUT/C1_strace_tty_raw.txt ./program" /dev/null
 run C2_strace_pipe.txt        bash -c "strace -o $OUT/C2_strace_pipe_raw.txt ./program | cat"
 cp "$OUT/C2_strace_pipe_raw.txt" "$OUT/strace.txt"
-run C3_strace_c.txt           strace -c -o /dev/stdout ./program
-run C4_strace_memory.txt      strace -e trace=memory ./program
+run C3_strace_c.txt           bash -c "strace -c ./program > /dev/null"
+run C4_strace_memory.txt      bash -c "strace -e trace=memory ./program > /dev/null"
 run C5_strace_tt.txt          strace -tt -T -f ./program
 run C6_strace_k_brk.txt       bash -c "strace -k -e trace=brk ./program 2>&1 >/dev/null | head -80"
 run C7_ltrace.txt             ltrace -S -e calloc+free+printf+puts+strlen ./program
