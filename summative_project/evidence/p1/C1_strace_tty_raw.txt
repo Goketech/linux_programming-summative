@@ -1,0 +1,53 @@
+execve("./program", ["./program"], 0x7fffc6508c80 /* 118 vars */) = 0
+brk(NULL)                               = 0x55fa5e214000
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f15ce105000
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+fstat(3, {st_mode=S_IFREG|0644, st_size=38956, ...}) = 0
+mmap(NULL, 38956, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7f15ce0fb000
+close(3)                                = 0
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+fstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7f15cde00000
+mmap(0x7f15cde28000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7f15cde28000
+mmap(0x7f15cdfb1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x7f15cdfb1000
+mmap(0x7f15ce000000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x7f15ce000000
+mmap(0x7f15ce006000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7f15ce006000
+close(3)                                = 0
+mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f15ce0f8000
+arch_prctl(ARCH_SET_FS, 0x7f15ce0f8740) = 0
+set_tid_address(0x7f15ce0f8a10)         = 4106
+set_robust_list(0x7f15ce0f8a20, 24)     = 0
+rseq(0x7f15ce0f9060, 0x20, 0, 0x53053053) = 0
+mprotect(0x7f15ce000000, 16384, PROT_READ) = 0
+mprotect(0x55fa3ff9f000, 4096, PROT_READ) = 0
+mprotect(0x7f15ce145000, 8192, PROT_READ) = 0
+prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=16384*1024, rlim_max=RLIM64_INFINITY}) = 0
+munmap(0x7f15ce0fb000, 38956)           = 0
+fstat(1, {st_mode=S_IFCHR|0620, st_rdev=makedev(0x88, 0), ...}) = 0
+getrandom("\x42\x41\x18\xa2\xda\xf4\x11\x6f", 8, GRND_NONBLOCK) = 8
+brk(NULL)                               = 0x55fa5e214000
+brk(0x55fa5e235000)                     = 0x55fa5e235000
+write(1, "ALU Community Bank - transaction"..., 44) = 44
+write(1, "  #1001  DEPOSIT        500.00  "..., 53) = 53
+write(1, "  #1002  WITHDRAWAL     200.00  "..., 53) = 53
+write(1, "  #1003  DEPOSIT        250.75  "..., 53) = 53
+write(1, "  #1004  WITHDRAWAL     150.25  "..., 53) = 53
+write(1, "  #1005  DEPOSIT       1200.00  "..., 53) = 53
+write(1, "  #1006  WITHDRAWAL    5000.00  "..., 62) = 62
+write(1, "  #1007  DEPOSIT        300.00  "..., 53) = 53
+write(1, "  #1008  WITHDRAWAL     400.00  "..., 53) = 53
+write(1, "\n", 1)                       = 1
+write(1, "ALU Community Bank - Summary\n", 29) = 29
+write(1, "============================\n", 29) = 29
+write(1, "Transactions processed : 8\n", 27) = 27
+write(1, "Rejected withdrawals   : 1\n", 27) = 27
+write(1, "Opening balance        :    1000"..., 36) = 36
+write(1, "Total deposits         :    2250"..., 36) = 36
+write(1, "Total withdrawals      :     750"..., 36) = 36
+write(1, "Final balance          :    2500"..., 36) = 36
+exit_group(0)                           = ?
++++ exited with 0 +++

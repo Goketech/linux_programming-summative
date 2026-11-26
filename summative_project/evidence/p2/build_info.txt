@@ -1,0 +1,11 @@
+NASM version 2.16.01
+GNU ld (GNU Binutils for Ubuntu) 2.42
+sensor: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped
+-rwxr-xr-x 1 runner runner 12008 Nov 26 21:50 sensor
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Entry point address:               0x401000
+  [ 1] .text             PROGBITS        0000000000401000 001000 000365 00  AX  0   0 16
+  [ 2] .data             PROGBITS        0000000000402000 002000 0000d1 00  WA  0   0  4
+  [ 3] .bss              NOBITS          00000000004020d4 0020d1 00106c 00  WA  0   0  4
+	not a dynamic executable

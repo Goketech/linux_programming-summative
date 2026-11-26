@@ -1,0 +1,3 @@
+successful calls (5 fns)     200,000 iterations  RSS before=10512 KB after=10664 KB growth=152 KB  -> OK (no leak)
+error paths (5 fns)          200,000 iterations  RSS before=10664 KB after=10664 KB growth=0 KB  -> OK (no leak)
+LEAK CHECK PASSED

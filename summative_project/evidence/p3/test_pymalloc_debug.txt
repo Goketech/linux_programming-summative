@@ -1,0 +1,60 @@
+test_above_average_is_strict (__main__.Behaviour.test_above_average_is_strict) ... ok
+test_against_python_reference (__main__.Behaviour.test_against_python_reference) ... ok
+test_bool_accepted_as_number (__main__.Behaviour.test_bool_accepted_as_number) ... ok
+test_empty (__main__.Behaviour.test_empty) ... ok
+test_inclusive_bounds (__main__.Behaviour.test_inclusive_bounds) ... ok
+test_infinity_allowed (__main__.Behaviour.test_infinity_allowed) ... ok
+test_input_not_modified (__main__.Behaviour.test_input_not_modified) ... ok
+test_int_elements_return_floats (__main__.Behaviour.test_int_elements_return_floats) ... ok
+test_moving_average_drift (__main__.Behaviour.test_moving_average_drift) ... ok
+test_negative_numbers (__main__.Behaviour.test_negative_numbers) ... ok
+test_single_element (__main__.Behaviour.test_single_element) ... ok
+test_tuple_input (__main__.Behaviour.test_tuple_input) ... ok
+test_window_equals_length_and_one (__main__.Behaviour.test_window_equals_length_and_one) ... ok
+test_bad_range (__main__.InvalidInput.test_bad_range) ... ok
+test_bad_window (__main__.InvalidInput.test_bad_window) ... ok
+test_nan_rejected (__main__.InvalidInput.test_nan_rejected) ... ok
+test_non_numeric_elements (__main__.InvalidInput.test_non_numeric_elements) ... ok
+test_non_sequence_types (__main__.InvalidInput.test_non_sequence_types) ... ok
+test_wrong_argument_count (__main__.InvalidInput.test_wrong_argument_count) ... ok
+test_count (__main__.SpecExamples.test_count) ... ok
+test_filter (__main__.SpecExamples.test_filter) ... ok
+test_max_diff (__main__.SpecExamples.test_max_diff) ... ok
+test_moving_average (__main__.SpecExamples.test_moving_average) ... ok
+test_summary (__main__.SpecExamples.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.055s
+
+OK
+sensor_processor 1.0.0 loaded from /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext/sensor_processor.cpython-312-x86_64-linux-gnu.so
+
+--- Demonstration with the specification examples ---
+filter_readings([10.5, 25.0, 110.0, 35.5], 20.0, 40.0) = [25.0, 35.5]
+count_outliers([10.5, 25.0, 110.0, 35.5], 20.0, 40.0)  = 2
+moving_average([10.0, 20.0, 30.0, 40.0], 2)           = [15.0, 25.0, 35.0]
+maximum_difference([10, 25, 40, 15])                  = 30.0
+sensor_summary([10, 20, 30, 40])                      = {'samples': 4, 'minimum': 10.0, 'maximum': 40.0, 'average': 25.0, 'above_average': 2}
+sensor_summary((10.5, 25.0, 110.0, 35.5))  [tuple]    = {'samples': 4, 'minimum': 10.5, 'maximum': 110.0, 'average': 45.25, 'above_average': 1}
+
+--- Invalid input handling ---
+filter_readings('abc', 0, 10)                -> TypeError: data must be a list or tuple of numbers, not str
+count_outliers({'a': 1}, 0, 10)              -> TypeError: data must be a list or tuple of numbers, not dict
+sensor_summary(None)                         -> TypeError: data must be a list or tuple of numbers, not NoneType
+filter_readings([1, 'x', 3], 0, 10)          -> TypeError: element 1 must be int or float, not str
+filter_readings([1, 2], 50, 10)              -> ValueError: minimum (50) must not be greater than maximum (10)
+moving_average([1, 2, 3], 0)                 -> ValueError: window must be >= 1 (got 0)
+moving_average([1, 2, 3], 5)                 -> ValueError: window (5) must not be larger than the number of readings (3)
+moving_average([1, 2, 3], 2.0)               -> TypeError: window must be an int, not float
+maximum_difference([])                       -> ValueError: empty dataset
+sensor_summary([])                           -> ValueError: empty dataset
+count_outliers([1, float('nan')], 0, 5)      -> ValueError: element 1 is NaN
+
+--- Empty input ---
+filter_readings([], 0, 10) = []
+count_outliers([], 0, 10)  = 0
+
+--- Unit tests ---
+
+ALL TESTS PASSED (24 tests)
+exit=0

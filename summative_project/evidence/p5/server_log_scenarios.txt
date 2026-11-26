@@ -1,0 +1,206 @@
+[2026-11-26 21:51:02.841] Loaded 15 registered student IDs from students.txt
+[2026-11-26 21:51:02.841] Registration storage /tmp/tmp.uCfhvnP1ED/registrations.txt reset
+[2026-11-26 21:51:02.841] Server listening on port 9311 (idle timeout 120 s, 3 events)
+
+=== Events at startup ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          0  -
+102   Cybersecurity Seminar           4          0  -
+103   Research Conference             6          0  -
+
+[2026-11-26 21:51:02.842] conn #1 connected from 127.0.0.1:35910
+[2026-11-26 21:51:02.842] Active clients: 1 [#1:(unauth)]
+[2026-11-26 21:51:02.842] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:02.842] Active clients: 0 []
+[2026-11-26 21:51:02.843] conn #2 connected from 127.0.0.1:35918
+[2026-11-26 21:51:02.843] Active clients: 1 [#2:(unauth)]
+[2026-11-26 21:51:02.843] conn #2 AUTH OK as S1001
+[2026-11-26 21:51:02.843] Active clients: 1 [#2:S1001]
+[2026-11-26 21:51:02.844] conn #2 (S1001) disconnected: client sent QUIT
+[2026-11-26 21:51:02.844] Active clients: 0 []
+[2026-11-26 21:51:02.850] conn #3 connected from 127.0.0.1:35932
+[2026-11-26 21:51:02.850] Active clients: 1 [#3:(unauth)]
+[2026-11-26 21:51:02.850] conn #3 AUTH FAILED for 'X9999' (attempt 1/3)
+[2026-11-26 21:51:02.851] conn #3 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:02.851] Active clients: 0 []
+[2026-11-26 21:51:02.855] conn #4 connected from 127.0.0.1:35942
+[2026-11-26 21:51:02.855] Active clients: 1 [#4:(unauth)]
+[2026-11-26 21:51:02.855] conn #4 AUTH FAILED for 'BAD1' (attempt 1/3)
+[2026-11-26 21:51:02.855] conn #4 AUTH FAILED for 'BAD2' (attempt 2/3)
+[2026-11-26 21:51:02.855] conn #4 AUTH OK as S1002
+[2026-11-26 21:51:02.855] Active clients: 1 [#4:S1002]
+[2026-11-26 21:51:02.855] conn #4 (S1002) disconnected: client sent QUIT
+[2026-11-26 21:51:02.855] Active clients: 0 []
+[2026-11-26 21:51:02.857] conn #5 connected from 127.0.0.1:35952
+[2026-11-26 21:51:02.857] Active clients: 1 [#5:(unauth)]
+[2026-11-26 21:51:02.857] conn #5 AUTH FAILED for 'BAD1' (attempt 1/3)
+[2026-11-26 21:51:02.857] conn #5 AUTH FAILED for 'BAD2' (attempt 2/3)
+[2026-11-26 21:51:02.857] conn #5 AUTH FAILED for 'BAD3' (attempt 3/3)
+[2026-11-26 21:51:02.857] conn #5 (unauthenticated) disconnected: too many failed authentication attempts
+[2026-11-26 21:51:02.857] Active clients: 0 []
+[2026-11-26 21:51:02.885] conn #6 connected from 127.0.0.1:35964
+[2026-11-26 21:51:02.885] Active clients: 1 [#6:(unauth)]
+[2026-11-26 21:51:02.886] conn #6 AUTH OK as S1002
+[2026-11-26 21:51:02.886] Active clients: 1 [#6:S1002]
+[2026-11-26 21:51:02.886] conn #6 (S1002) disconnected: client sent QUIT
+[2026-11-26 21:51:02.886] Active clients: 0 []
+[2026-11-26 21:51:02.895] conn #7 connected from 127.0.0.1:35978
+[2026-11-26 21:51:02.895] Active clients: 1 [#7:(unauth)]
+[2026-11-26 21:51:02.895] conn #7 AUTH OK as S1003
+[2026-11-26 21:51:02.895] Active clients: 1 [#7:S1003]
+[2026-11-26 21:51:02.895] conn #7 S1003 REGISTERED for 103 Research Conference (seat 1/6)
+[2026-11-26 21:51:02.895] conn #7 (S1003) disconnected: client sent QUIT
+[2026-11-26 21:51:02.895] Active clients: 0 []
+[2026-11-26 21:51:02.899] conn #8 connected from 127.0.0.1:35990
+[2026-11-26 21:51:02.899] Active clients: 1 [#8:(unauth)]
+[2026-11-26 21:51:02.899] conn #8 AUTH OK as S1003
+[2026-11-26 21:51:02.899] Active clients: 1 [#8:S1003]
+[2026-11-26 21:51:02.899] conn #8 S1003 DUPLICATE for 103
+[2026-11-26 21:51:02.899] conn #8 (S1003) disconnected: client sent QUIT
+[2026-11-26 21:51:02.899] Active clients: 0 []
+[2026-11-26 21:51:02.903] conn #9 connected from 127.0.0.1:36004
+[2026-11-26 21:51:02.903] Active clients: 1 [#9:(unauth)]
+[2026-11-26 21:51:02.903] conn #9 AUTH OK as S1004
+[2026-11-26 21:51:02.903] Active clients: 1 [#9:S1004]
+[2026-11-26 21:51:02.903] conn #9 S1004 REGISTERED for 102 Cybersecurity Seminar (seat 1/4)
+[2026-11-26 21:51:02.903] conn #9 (S1004) disconnected: client sent QUIT
+[2026-11-26 21:51:02.903] Active clients: 0 []
+[2026-11-26 21:51:02.905] conn #10 connected from 127.0.0.1:36012
+[2026-11-26 21:51:02.905] Active clients: 1 [#10:(unauth)]
+[2026-11-26 21:51:02.905] conn #10 AUTH OK as S1005
+[2026-11-26 21:51:02.905] Active clients: 1 [#10:S1005]
+[2026-11-26 21:51:02.905] conn #10 S1005 REGISTERED for 102 Cybersecurity Seminar (seat 2/4)
+[2026-11-26 21:51:02.905] conn #10 (S1005) disconnected: client sent QUIT
+[2026-11-26 21:51:02.905] Active clients: 0 []
+[2026-11-26 21:51:02.906] conn #11 connected from 127.0.0.1:36026
+[2026-11-26 21:51:02.906] Active clients: 1 [#11:(unauth)]
+[2026-11-26 21:51:02.906] conn #11 AUTH OK as S1006
+[2026-11-26 21:51:02.906] Active clients: 1 [#11:S1006]
+[2026-11-26 21:51:02.906] conn #11 S1006 REGISTERED for 102 Cybersecurity Seminar (seat 3/4)
+[2026-11-26 21:51:02.906] conn #11 (S1006) disconnected: client sent QUIT
+[2026-11-26 21:51:02.906] Active clients: 0 []
+[2026-11-26 21:51:02.908] conn #12 connected from 127.0.0.1:36028
+[2026-11-26 21:51:02.908] Active clients: 1 [#12:(unauth)]
+[2026-11-26 21:51:02.908] conn #12 AUTH OK as S1007
+[2026-11-26 21:51:02.908] Active clients: 1 [#12:S1007]
+[2026-11-26 21:51:02.908] conn #12 S1007 REGISTERED for 102 Cybersecurity Seminar (seat 4/4)
+[2026-11-26 21:51:02.908] conn #12 (S1007) disconnected: client sent QUIT
+[2026-11-26 21:51:02.908] Active clients: 0 []
+[2026-11-26 21:51:02.909] conn #13 connected from 127.0.0.1:36036
+[2026-11-26 21:51:02.909] Active clients: 1 [#13:(unauth)]
+[2026-11-26 21:51:02.909] conn #13 AUTH OK as S1008
+[2026-11-26 21:51:02.909] Active clients: 1 [#13:S1008]
+[2026-11-26 21:51:02.909] conn #13 S1008 REJECTED (FULL) for 102
+[2026-11-26 21:51:02.909] conn #13 (S1008) disconnected: client sent QUIT
+[2026-11-26 21:51:02.909] Active clients: 0 []
+[2026-11-26 21:51:02.913] conn #14 connected from 127.0.0.1:36042
+[2026-11-26 21:51:02.913] Active clients: 1 [#14:(unauth)]
+[2026-11-26 21:51:02.913] conn #14 AUTH OK as S1008
+[2026-11-26 21:51:02.913] Active clients: 1 [#14:S1008]
+[2026-11-26 21:51:02.913] conn #14 S1008 NO_SUCH_EVENT 999
+[2026-11-26 21:51:02.913] conn #14 (S1008) disconnected: client sent QUIT
+[2026-11-26 21:51:02.913] Active clients: 0 []
+[2026-11-26 21:51:02.919] conn #15 connected from 127.0.0.1:36058
+[2026-11-26 21:51:02.919] Active clients: 1 [#15:(unauth)]
+[2026-11-26 21:51:02.921] conn #16 connected from 127.0.0.1:36066
+[2026-11-26 21:51:02.921] Active clients: 2 [#16:(unauth) #15:(unauth)]
+[2026-11-26 21:51:02.921] conn #16 AUTH OK as S1002
+[2026-11-26 21:51:02.921] Active clients: 2 [#16:S1002 #15:(unauth)]
+[2026-11-26 21:51:02.921] conn #17 connected from 127.0.0.1:36074
+[2026-11-26 21:51:02.921] Active clients: 3 [#17:(unauth) #16:S1002 #15:(unauth)]
+[2026-11-26 21:51:02.921] conn #15 AUTH OK as S1001
+[2026-11-26 21:51:02.921] Active clients: 3 [#17:(unauth) #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.921] conn #17 AUTH OK as S1003
+[2026-11-26 21:51:02.921] Active clients: 3 [#17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.924] conn #18 connected from 127.0.0.1:36090
+[2026-11-26 21:51:02.924] Active clients: 4 [#18:(unauth) #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.924] conn #18 AUTH OK as S1004
+[2026-11-26 21:51:02.924] Active clients: 4 [#18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #19 connected from 127.0.0.1:36094
+[2026-11-26 21:51:02.932] Active clients: 5 [#19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #20 connected from 127.0.0.1:36100
+[2026-11-26 21:51:02.932] Active clients: 6 [#20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #21 connected from 127.0.0.1:36102
+[2026-11-26 21:51:02.932] Active clients: 7 [#21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #22 connected from 127.0.0.1:36116
+[2026-11-26 21:51:02.932] Active clients: 8 [#22:(unauth) #21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #23 connected from 127.0.0.1:36124
+[2026-11-26 21:51:02.932] Active clients: 9 [#23:(unauth) #22:(unauth) #21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.932] conn #24 connected from 127.0.0.1:36134
+[2026-11-26 21:51:02.932] Active clients: 10 [#24:(unauth) #23:(unauth) #22:(unauth) #21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.933] conn #25 connected from 127.0.0.1:36150
+[2026-11-26 21:51:02.933] Active clients: 11 [#25:(unauth) #24:(unauth) #23:(unauth) #22:(unauth) #21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.934] conn #26 connected from 127.0.0.1:36156
+[2026-11-26 21:51:02.934] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:(unauth) #22:(unauth) #21:(unauth) #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #21 AUTH OK as S1007
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:(unauth) #22:(unauth) #21:S1007 #20:(unauth) #19:(unauth) #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #19 AUTH OK as S1005
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:(unauth) #22:(unauth) #21:S1007 #20:(unauth) #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #20 AUTH OK as S1006
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:(unauth) #22:(unauth) #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #22 AUTH OK as S1011
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:(unauth) #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #23 AUTH OK as S1009
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:(unauth) #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #24 AUTH OK as S1010
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:(unauth) #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #25 AUTH OK as S1008
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:(unauth) #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:02.935] conn #26 AUTH OK as S1012
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:05.919] conn #15 (S1001) disconnected: client sent QUIT
+[2026-11-26 21:51:05.919] Active clients: 11 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002]
+[2026-11-26 21:51:05.921] conn #16 (S1002) disconnected: client sent QUIT
+[2026-11-26 21:51:05.921] Active clients: 10 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003]
+[2026-11-26 21:51:05.923] conn #18 (S1004) disconnected: client sent QUIT
+[2026-11-26 21:51:05.923] Active clients: 9 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #17:S1003]
+[2026-11-26 21:51:05.924] conn #17 (S1003) disconnected: client sent QUIT
+[2026-11-26 21:51:05.924] Active clients: 8 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005]
+[2026-11-26 21:51:05.928] conn #20 (S1006) disconnected: client sent QUIT
+[2026-11-26 21:51:05.928] Active clients: 7 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #19:S1005]
+[2026-11-26 21:51:05.932] conn #24 (S1010) disconnected: client sent QUIT
+[2026-11-26 21:51:05.932] Active clients: 6 [#26:S1012 #25:S1008 #23:S1009 #22:S1011 #21:S1007 #19:S1005]
+[2026-11-26 21:51:05.933] conn #25 (S1008) disconnected: client sent QUIT
+[2026-11-26 21:51:05.933] Active clients: 5 [#26:S1012 #23:S1009 #22:S1011 #21:S1007 #19:S1005]
+[2026-11-26 21:51:05.933] conn #21 (S1007) disconnected: client sent QUIT
+[2026-11-26 21:51:05.933] Active clients: 4 [#26:S1012 #23:S1009 #22:S1011 #19:S1005]
+[2026-11-26 21:51:05.934] conn #19 (S1005) disconnected: client sent QUIT
+[2026-11-26 21:51:05.934] Active clients: 3 [#26:S1012 #23:S1009 #22:S1011]
+[2026-11-26 21:51:05.934] conn #26 (S1012) disconnected: client sent QUIT
+[2026-11-26 21:51:05.934] Active clients: 2 [#23:S1009 #22:S1011]
+[2026-11-26 21:51:05.935] conn #22 (S1011) disconnected: client sent QUIT
+[2026-11-26 21:51:05.935] Active clients: 1 [#23:S1009]
+[2026-11-26 21:51:05.935] conn #23 (S1009) disconnected: client sent QUIT
+[2026-11-26 21:51:05.935] Active clients: 0 []
+[2026-11-26 21:51:06.249] conn #27 connected from 127.0.0.1:36162
+[2026-11-26 21:51:06.249] Active clients: 1 [#27:(unauth)]
+[2026-11-26 21:51:06.249] conn #27 AUTH OK as S1013
+[2026-11-26 21:51:06.249] Active clients: 1 [#27:S1013]
+[2026-11-26 21:51:07.257] conn #27 (S1013) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:07.257] Active clients: 0 []
+[2026-11-26 21:51:07.782] conn #28 connected from 127.0.0.1:36174
+[2026-11-26 21:51:07.782] Active clients: 1 [#28:(unauth)]
+[2026-11-26 21:51:07.782] conn #28 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:07.782] Active clients: 0 []
+[2026-11-26 21:51:08.089] conn #29 connected from 127.0.0.1:36182
+[2026-11-26 21:51:08.089] Active clients: 1 [#29:(unauth)]
+[2026-11-26 21:51:08.089] conn #29 AUTH OK as S1013
+[2026-11-26 21:51:08.089] Active clients: 1 [#29:S1013]
+[2026-11-26 21:51:08.089] conn #29 S1013 REGISTERED for 101 AI Workshop (seat 1/5)
+[2026-11-26 21:51:08.089] conn #29 (S1013) disconnected: client sent QUIT
+[2026-11-26 21:51:08.089] Active clients: 0 []
+[2026-11-26 21:51:08.096] conn #30 connected from 127.0.0.1:36184
+[2026-11-26 21:51:08.096] Active clients: 1 [#30:(unauth)]
+[2026-11-26 21:51:08.096] conn #30 AUTH OK as S1014
+[2026-11-26 21:51:08.096] Active clients: 1 [#30:S1014]
+[2026-11-26 21:51:09.097] Shutdown requested: closing listening socket and disconnecting clients
+[2026-11-26 21:51:09.098] conn #30 (S1014) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:09.098] Active clients: 0 []
+
+=== Final registration table ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          1  S1013
+102   Cybersecurity Seminar           4          4  S1004,S1005,S1006,S1007
+103   Research Conference             6          1  S1003
+
+[2026-11-26 21:51:09.098] Server stopped cleanly

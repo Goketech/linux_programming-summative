@@ -1,0 +1,555 @@
+$ objdump -d -M intel --no-show-raw-insn program_unstripped
+
+program_unstripped:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	endbr64
+    1004:	sub    rsp,0x8
+    1008:	mov    rax,QWORD PTR [rip+0x2fd9]        # 3fe8 <__gmon_start__@Base>
+    100f:	test   rax,rax
+    1012:	je     1016 <_init+0x16>
+    1014:	call   rax
+    1016:	add    rsp,0x8
+    101a:	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020:	push   QWORD PTR [rip+0x2f62]        # 3f88 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	jmp    QWORD PTR [rip+0x2f64]        # 3f90 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	nop    DWORD PTR [rax+0x0]
+    1030:	endbr64
+    1034:	push   0x0
+    1039:	jmp    1020 <_init+0x20>
+    103e:	xchg   ax,ax
+    1040:	endbr64
+    1044:	push   0x1
+    1049:	jmp    1020 <_init+0x20>
+    104e:	xchg   ax,ax
+    1050:	endbr64
+    1054:	push   0x2
+    1059:	jmp    1020 <_init+0x20>
+    105e:	xchg   ax,ax
+    1060:	endbr64
+    1064:	push   0x3
+    1069:	jmp    1020 <_init+0x20>
+    106e:	xchg   ax,ax
+    1070:	endbr64
+    1074:	push   0x4
+    1079:	jmp    1020 <_init+0x20>
+    107e:	xchg   ax,ax
+    1080:	endbr64
+    1084:	push   0x5
+    1089:	jmp    1020 <_init+0x20>
+    108e:	xchg   ax,ax
+    1090:	endbr64
+    1094:	push   0x6
+    1099:	jmp    1020 <_init+0x20>
+    109e:	xchg   ax,ax
+    10a0:	endbr64
+    10a4:	push   0x7
+    10a9:	jmp    1020 <_init+0x20>
+    10ae:	xchg   ax,ax
+
+Disassembly of section .plt.got:
+
+00000000000010b0 <__cxa_finalize@plt>:
+    10b0:	endbr64
+    10b4:	jmp    QWORD PTR [rip+0x2f3e]        # 3ff8 <__cxa_finalize@GLIBC_2.2.5>
+    10ba:	nop    WORD PTR [rax+rax*1+0x0]
+
+Disassembly of section .plt.sec:
+
+00000000000010c0 <free@plt>:
+    10c0:	endbr64
+    10c4:	jmp    QWORD PTR [rip+0x2ece]        # 3f98 <free@GLIBC_2.2.5>
+    10ca:	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000010d0 <putchar@plt>:
+    10d0:	endbr64
+    10d4:	jmp    QWORD PTR [rip+0x2ec6]        # 3fa0 <putchar@GLIBC_2.2.5>
+    10da:	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000010e0 <puts@plt>:
+    10e0:	endbr64
+    10e4:	jmp    QWORD PTR [rip+0x2ebe]        # 3fa8 <puts@GLIBC_2.2.5>
+    10ea:	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000010f0 <strlen@plt>:
+    10f0:	endbr64
+    10f4:	jmp    QWORD PTR [rip+0x2eb6]        # 3fb0 <strlen@GLIBC_2.2.5>
+    10fa:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000001100 <__stack_chk_fail@plt>:
+    1100:	endbr64
+    1104:	jmp    QWORD PTR [rip+0x2eae]        # 3fb8 <__stack_chk_fail@GLIBC_2.4>
+    110a:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000001110 <printf@plt>:
+    1110:	endbr64
+    1114:	jmp    QWORD PTR [rip+0x2ea6]        # 3fc0 <printf@GLIBC_2.2.5>
+    111a:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000001120 <calloc@plt>:
+    1120:	endbr64
+    1124:	jmp    QWORD PTR [rip+0x2e9e]        # 3fc8 <calloc@GLIBC_2.2.5>
+    112a:	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000001130 <perror@plt>:
+    1130:	endbr64
+    1134:	jmp    QWORD PTR [rip+0x2e96]        # 3fd0 <perror@GLIBC_2.2.5>
+    113a:	nop    WORD PTR [rax+rax*1+0x0]
+
+Disassembly of section .text:
+
+0000000000001140 <_start>:
+    1140:	endbr64
+    1144:	xor    ebp,ebp
+    1146:	mov    r9,rdx
+    1149:	pop    rsi
+    114a:	mov    rdx,rsp
+    114d:	and    rsp,0xfffffffffffffff0
+    1151:	push   rax
+    1152:	push   rsp
+    1153:	xor    r8d,r8d
+    1156:	xor    ecx,ecx
+    1158:	lea    rdi,[rip+0x5c4]        # 1723 <main>
+    115f:	call   QWORD PTR [rip+0x2e73]        # 3fd8 <__libc_start_main@GLIBC_2.34>
+    1165:	hlt
+    1166:	cs nop WORD PTR [rax+rax*1+0x0]
+
+0000000000001170 <deregister_tm_clones>:
+    1170:	lea    rdi,[rip+0x2ea9]        # 4020 <__TMC_END__>
+    1177:	lea    rax,[rip+0x2ea2]        # 4020 <__TMC_END__>
+    117e:	cmp    rax,rdi
+    1181:	je     1198 <deregister_tm_clones+0x28>
+    1183:	mov    rax,QWORD PTR [rip+0x2e56]        # 3fe0 <_ITM_deregisterTMCloneTable@Base>
+    118a:	test   rax,rax
+    118d:	je     1198 <deregister_tm_clones+0x28>
+    118f:	jmp    rax
+    1191:	nop    DWORD PTR [rax+0x0]
+    1198:	ret
+    1199:	nop    DWORD PTR [rax+0x0]
+
+00000000000011a0 <register_tm_clones>:
+    11a0:	lea    rdi,[rip+0x2e79]        # 4020 <__TMC_END__>
+    11a7:	lea    rsi,[rip+0x2e72]        # 4020 <__TMC_END__>
+    11ae:	sub    rsi,rdi
+    11b1:	mov    rax,rsi
+    11b4:	shr    rsi,0x3f
+    11b8:	sar    rax,0x3
+    11bc:	add    rsi,rax
+    11bf:	sar    rsi,1
+    11c2:	je     11d8 <register_tm_clones+0x38>
+    11c4:	mov    rax,QWORD PTR [rip+0x2e25]        # 3ff0 <_ITM_registerTMCloneTable@Base>
+    11cb:	test   rax,rax
+    11ce:	je     11d8 <register_tm_clones+0x38>
+    11d0:	jmp    rax
+    11d2:	nop    WORD PTR [rax+rax*1+0x0]
+    11d8:	ret
+    11d9:	nop    DWORD PTR [rax+0x0]
+
+00000000000011e0 <__do_global_dtors_aux>:
+    11e0:	endbr64
+    11e4:	cmp    BYTE PTR [rip+0x2e35],0x0        # 4020 <__TMC_END__>
+    11eb:	jne    1218 <__do_global_dtors_aux+0x38>
+    11ed:	push   rbp
+    11ee:	cmp    QWORD PTR [rip+0x2e02],0x0        # 3ff8 <__cxa_finalize@GLIBC_2.2.5>
+    11f6:	mov    rbp,rsp
+    11f9:	je     1207 <__do_global_dtors_aux+0x27>
+    11fb:	mov    rdi,QWORD PTR [rip+0x2e06]        # 4008 <__dso_handle>
+    1202:	call   10b0 <__cxa_finalize@plt>
+    1207:	call   1170 <deregister_tm_clones>
+    120c:	mov    BYTE PTR [rip+0x2e0d],0x1        # 4020 <__TMC_END__>
+    1213:	pop    rbp
+    1214:	ret
+    1215:	nop    DWORD PTR [rax]
+    1218:	ret
+    1219:	nop    DWORD PTR [rax+0x0]
+
+0000000000001220 <frame_dummy>:
+    1220:	endbr64
+    1224:	jmp    11a0 <register_tm_clones>
+
+0000000000001229 <load_transactions>:
+    1229:	endbr64
+    122d:	push   rbp
+    122e:	mov    rbp,rsp
+    1231:	sub    rsp,0x20
+    1235:	mov    QWORD PTR [rbp-0x18],rdi
+    1239:	mov    esi,0x18
+    123e:	mov    edi,0x8
+    1243:	call   1120 <calloc@plt>
+    1248:	mov    QWORD PTR [rbp-0x8],rax
+    124c:	cmp    QWORD PTR [rbp-0x8],0x0
+    1251:	jne    125d <load_transactions+0x34>
+    1253:	mov    eax,0x0
+    1258:	jmp    1319 <load_transactions+0xf0>
+    125d:	mov    DWORD PTR [rbp-0xc],0x0
+    1264:	jmp    1301 <load_transactions+0xd8>
+    1269:	mov    eax,DWORD PTR [rbp-0xc]
+    126c:	movsxd rdx,eax
+    126f:	mov    rax,rdx
+    1272:	add    rax,rax
+    1275:	add    rax,rdx
+    1278:	shl    rax,0x3
+    127c:	mov    rdx,rax
+    127f:	mov    rax,QWORD PTR [rbp-0x8]
+    1283:	add    rax,rdx
+    1286:	mov    edx,DWORD PTR [rbp-0xc]
+    1289:	add    edx,0x3e9
+    128f:	mov    DWORD PTR [rax],edx
+    1291:	mov    eax,DWORD PTR [rbp-0xc]
+    1294:	movsxd rdx,eax
+    1297:	mov    rax,rdx
+    129a:	add    rax,rax
+    129d:	add    rax,rdx
+    12a0:	shl    rax,0x3
+    12a4:	mov    rdx,rax
+    12a7:	mov    rax,QWORD PTR [rbp-0x8]
+    12ab:	add    rax,rdx
+    12ae:	mov    edx,DWORD PTR [rbp-0xc]
+    12b1:	movsxd rdx,edx
+    12b4:	lea    rcx,[rdx*8+0x0]
+    12bc:	lea    rdx,[rip+0xf1d]        # 21e0 <amounts.1>
+    12c3:	movsd  xmm0,QWORD PTR [rcx+rdx*1]
+    12c8:	movsd  QWORD PTR [rax+0x8],xmm0
+    12cd:	mov    eax,DWORD PTR [rbp-0xc]
+    12d0:	movsxd rdx,eax
+    12d3:	mov    rax,rdx
+    12d6:	add    rax,rax
+    12d9:	add    rax,rdx
+    12dc:	shl    rax,0x3
+    12e0:	mov    rdx,rax
+    12e3:	mov    rax,QWORD PTR [rbp-0x8]
+    12e7:	add    rdx,rax
+    12ea:	mov    eax,DWORD PTR [rbp-0xc]
+    12ed:	cdqe
+    12ef:	lea    rcx,[rip+0xf2a]        # 2220 <types.0>
+    12f6:	movzx  eax,BYTE PTR [rax+rcx*1]
+    12fa:	mov    BYTE PTR [rdx+0x10],al
+    12fd:	add    DWORD PTR [rbp-0xc],0x1
+    1301:	cmp    DWORD PTR [rbp-0xc],0x7
+    1305:	jle    1269 <load_transactions+0x40>
+    130b:	mov    rax,QWORD PTR [rbp-0x18]
+    130f:	mov    DWORD PTR [rax],0x8
+    1315:	mov    rax,QWORD PTR [rbp-0x8]
+    1319:	leave
+    131a:	ret
+
+000000000000131b <process_transactions>:
+    131b:	endbr64
+    131f:	push   rbp
+    1320:	mov    rbp,rsp
+    1323:	sub    rsp,0x20
+    1327:	mov    QWORD PTR [rbp-0x18],rdi
+    132b:	mov    DWORD PTR [rbp-0x1c],esi
+    132e:	movsd  xmm0,QWORD PTR [rip+0x2cda]        # 4010 <g_opening_balance>
+    1336:	movsd  QWORD PTR [rbp-0x8],xmm0
+    133b:	mov    DWORD PTR [rbp-0xc],0x0
+    1342:	jmp    15b9 <process_transactions+0x29e>
+    1347:	mov    eax,DWORD PTR [rbp-0xc]
+    134a:	movsxd rdx,eax
+    134d:	mov    rax,rdx
+    1350:	add    rax,rax
+    1353:	add    rax,rdx
+    1356:	shl    rax,0x3
+    135a:	mov    rdx,rax
+    135d:	mov    rax,QWORD PTR [rbp-0x18]
+    1361:	add    rax,rdx
+    1364:	movzx  eax,BYTE PTR [rax+0x10]
+    1368:	cmp    al,0x44
+    136a:	jne    143f <process_transactions+0x124>
+    1370:	mov    eax,DWORD PTR [rbp-0xc]
+    1373:	movsxd rdx,eax
+    1376:	mov    rax,rdx
+    1379:	add    rax,rax
+    137c:	add    rax,rdx
+    137f:	shl    rax,0x3
+    1383:	mov    rdx,rax
+    1386:	mov    rax,QWORD PTR [rbp-0x18]
+    138a:	add    rax,rdx
+    138d:	movsd  xmm0,QWORD PTR [rax+0x8]
+    1392:	movsd  xmm1,QWORD PTR [rbp-0x8]
+    1397:	addsd  xmm0,xmm1
+    139b:	movsd  QWORD PTR [rbp-0x8],xmm0
+    13a0:	mov    eax,DWORD PTR [rbp-0xc]
+    13a3:	movsxd rdx,eax
+    13a6:	mov    rax,rdx
+    13a9:	add    rax,rax
+    13ac:	add    rax,rdx
+    13af:	shl    rax,0x3
+    13b3:	mov    rdx,rax
+    13b6:	mov    rax,QWORD PTR [rbp-0x18]
+    13ba:	add    rax,rdx
+    13bd:	movsd  xmm1,QWORD PTR [rax+0x8]
+    13c2:	movsd  xmm0,QWORD PTR [rip+0x2c66]        # 4030 <g_total_deposits>
+    13ca:	addsd  xmm0,xmm1
+    13ce:	movsd  QWORD PTR [rip+0x2c5a],xmm0        # 4030 <g_total_deposits>
+    13d6:	mov    eax,DWORD PTR [rbp-0xc]
+    13d9:	movsxd rdx,eax
+    13dc:	mov    rax,rdx
+    13df:	add    rax,rax
+    13e2:	add    rax,rdx
+    13e5:	shl    rax,0x3
+    13e9:	mov    rdx,rax
+    13ec:	mov    rax,QWORD PTR [rbp-0x18]
+    13f0:	add    rax,rdx
+    13f3:	mov    rcx,QWORD PTR [rax+0x8]
+    13f7:	mov    eax,DWORD PTR [rbp-0xc]
+    13fa:	movsxd rdx,eax
+    13fd:	mov    rax,rdx
+    1400:	add    rax,rax
+    1403:	add    rax,rdx
+    1406:	shl    rax,0x3
+    140a:	mov    rdx,rax
+    140d:	mov    rax,QWORD PTR [rbp-0x18]
+    1411:	add    rax,rdx
+    1414:	mov    eax,DWORD PTR [rax]
+    1416:	movsd  xmm0,QWORD PTR [rbp-0x8]
+    141b:	movapd xmm1,xmm0
+    141f:	movq   xmm0,rcx
+    1424:	mov    esi,eax
+    1426:	lea    rax,[rip+0xc0b]        # 2038 <_IO_stdin_used+0x38>
+    142d:	mov    rdi,rax
+    1430:	mov    eax,0x2
+    1435:	call   1110 <printf@plt>
+    143a:	jmp    15a6 <process_transactions+0x28b>
+    143f:	mov    eax,DWORD PTR [rbp-0xc]
+    1442:	movsxd rdx,eax
+    1445:	mov    rax,rdx
+    1448:	add    rax,rax
+    144b:	add    rax,rdx
+    144e:	shl    rax,0x3
+    1452:	mov    rdx,rax
+    1455:	mov    rax,QWORD PTR [rbp-0x18]
+    1459:	add    rax,rdx
+    145c:	movsd  xmm1,QWORD PTR [rax+0x8]
+    1461:	movsd  xmm0,QWORD PTR [rbp-0x8]
+    1466:	comisd xmm0,xmm1
+    146a:	jb     153c <process_transactions+0x221>
+    1470:	mov    eax,DWORD PTR [rbp-0xc]
+    1473:	movsxd rdx,eax
+    1476:	mov    rax,rdx
+    1479:	add    rax,rax
+    147c:	add    rax,rdx
+    147f:	shl    rax,0x3
+    1483:	mov    rdx,rax
+    1486:	mov    rax,QWORD PTR [rbp-0x18]
+    148a:	add    rax,rdx
+    148d:	movsd  xmm1,QWORD PTR [rax+0x8]
+    1492:	movsd  xmm0,QWORD PTR [rbp-0x8]
+    1497:	subsd  xmm0,xmm1
+    149b:	movsd  QWORD PTR [rbp-0x8],xmm0
+    14a0:	mov    eax,DWORD PTR [rbp-0xc]
+    14a3:	movsxd rdx,eax
+    14a6:	mov    rax,rdx
+    14a9:	add    rax,rax
+    14ac:	add    rax,rdx
+    14af:	shl    rax,0x3
+    14b3:	mov    rdx,rax
+    14b6:	mov    rax,QWORD PTR [rbp-0x18]
+    14ba:	add    rax,rdx
+    14bd:	movsd  xmm1,QWORD PTR [rax+0x8]
+    14c2:	movsd  xmm0,QWORD PTR [rip+0x2b6e]        # 4038 <g_total_withdrawals>
+    14ca:	addsd  xmm0,xmm1
+    14ce:	movsd  QWORD PTR [rip+0x2b62],xmm0        # 4038 <g_total_withdrawals>
+    14d6:	mov    eax,DWORD PTR [rbp-0xc]
+    14d9:	movsxd rdx,eax
+    14dc:	mov    rax,rdx
+    14df:	add    rax,rax
+    14e2:	add    rax,rdx
+    14e5:	shl    rax,0x3
+    14e9:	mov    rdx,rax
+    14ec:	mov    rax,QWORD PTR [rbp-0x18]
+    14f0:	add    rax,rdx
+    14f3:	mov    rcx,QWORD PTR [rax+0x8]
+    14f7:	mov    eax,DWORD PTR [rbp-0xc]
+    14fa:	movsxd rdx,eax
+    14fd:	mov    rax,rdx
+    1500:	add    rax,rax
+    1503:	add    rax,rdx
+    1506:	shl    rax,0x3
+    150a:	mov    rdx,rax
+    150d:	mov    rax,QWORD PTR [rbp-0x18]
+    1511:	add    rax,rdx
+    1514:	mov    eax,DWORD PTR [rax]
+    1516:	movsd  xmm0,QWORD PTR [rbp-0x8]
+    151b:	movapd xmm1,xmm0
+    151f:	movq   xmm0,rcx
+    1524:	mov    esi,eax
+    1526:	lea    rax,[rip+0xb3b]        # 2068 <_IO_stdin_used+0x68>
+    152d:	mov    rdi,rax
+    1530:	mov    eax,0x2
+    1535:	call   1110 <printf@plt>
+    153a:	jmp    15a6 <process_transactions+0x28b>
+    153c:	mov    eax,DWORD PTR [rip+0x2aea]        # 402c <g_rejected_count>
+    1542:	add    eax,0x1
+    1545:	mov    DWORD PTR [rip+0x2ae1],eax        # 402c <g_rejected_count>
+    154b:	mov    eax,DWORD PTR [rbp-0xc]
+    154e:	movsxd rdx,eax
+    1551:	mov    rax,rdx
+    1554:	add    rax,rax
+    1557:	add    rax,rdx
+    155a:	shl    rax,0x3
+    155e:	mov    rdx,rax
+    1561:	mov    rax,QWORD PTR [rbp-0x18]
+    1565:	add    rax,rdx
+    1568:	mov    rcx,QWORD PTR [rax+0x8]
+    156c:	mov    eax,DWORD PTR [rbp-0xc]
+    156f:	movsxd rdx,eax
+    1572:	mov    rax,rdx
+    1575:	add    rax,rax
+    1578:	add    rax,rdx
+    157b:	shl    rax,0x3
+    157f:	mov    rdx,rax
+    1582:	mov    rax,QWORD PTR [rbp-0x18]
+    1586:	add    rax,rdx
+    1589:	mov    eax,DWORD PTR [rax]
+    158b:	movq   xmm0,rcx
+    1590:	mov    esi,eax
+    1592:	lea    rax,[rip+0xaff]        # 2098 <_IO_stdin_used+0x98>
+    1599:	mov    rdi,rax
+    159c:	mov    eax,0x1
+    15a1:	call   1110 <printf@plt>
+    15a6:	mov    eax,DWORD PTR [rip+0x2a7c]        # 4028 <g_processed_count>
+    15ac:	add    eax,0x1
+    15af:	mov    DWORD PTR [rip+0x2a73],eax        # 4028 <g_processed_count>
+    15b5:	add    DWORD PTR [rbp-0xc],0x1
+    15b9:	mov    eax,DWORD PTR [rbp-0xc]
+    15bc:	cmp    eax,DWORD PTR [rbp-0x1c]
+    15bf:	jl     1347 <process_transactions+0x2c>
+    15c5:	nop
+    15c6:	nop
+    15c7:	leave
+    15c8:	ret
+
+00000000000015c9 <print_summary>:
+    15c9:	endbr64
+    15cd:	push   rbp
+    15ce:	mov    rbp,rsp
+    15d1:	sub    rsp,0x20
+    15d5:	movsd  xmm1,QWORD PTR [rip+0x2a33]        # 4010 <g_opening_balance>
+    15dd:	movsd  xmm0,QWORD PTR [rip+0x2a4b]        # 4030 <g_total_deposits>
+    15e5:	addsd  xmm0,xmm1
+    15e9:	movsd  xmm1,QWORD PTR [rip+0x2a47]        # 4038 <g_total_withdrawals>
+    15f1:	subsd  xmm0,xmm1
+    15f5:	movsd  QWORD PTR [rbp-0x10],xmm0
+    15fa:	mov    rax,QWORD PTR [rip+0x2a17]        # 4018 <g_bank_name>
+    1601:	mov    rdi,rax
+    1604:	call   10f0 <strlen@plt>
+    1609:	mov    QWORD PTR [rbp-0x8],rax
+    160d:	lea    rax,[rip+0xabd]        # 20d1 <_IO_stdin_used+0xd1>
+    1614:	mov    rdi,rax
+    1617:	call   10e0 <puts@plt>
+    161c:	mov    rax,QWORD PTR [rip+0x29f5]        # 4018 <g_bank_name>
+    1623:	mov    rsi,rax
+    1626:	lea    rax,[rip+0xaa5]        # 20d2 <_IO_stdin_used+0xd2>
+    162d:	mov    rdi,rax
+    1630:	mov    eax,0x0
+    1635:	call   1110 <printf@plt>
+    163a:	mov    QWORD PTR [rbp-0x18],0x0
+    1642:	jmp    1653 <print_summary+0x8a>
+    1644:	mov    edi,0x3d
+    1649:	call   10d0 <putchar@plt>
+    164e:	add    QWORD PTR [rbp-0x18],0x1
+    1653:	mov    rax,QWORD PTR [rbp-0x8]
+    1657:	add    rax,0xa
+    165b:	cmp    QWORD PTR [rbp-0x18],rax
+    165f:	jb     1644 <print_summary+0x7b>
+    1661:	mov    edi,0xa
+    1666:	call   10d0 <putchar@plt>
+    166b:	mov    eax,DWORD PTR [rip+0x29b7]        # 4028 <g_processed_count>
+    1671:	mov    esi,eax
+    1673:	lea    rax,[rip+0xa66]        # 20e0 <_IO_stdin_used+0xe0>
+    167a:	mov    rdi,rax
+    167d:	mov    eax,0x0
+    1682:	call   1110 <printf@plt>
+    1687:	mov    eax,DWORD PTR [rip+0x299f]        # 402c <g_rejected_count>
+    168d:	mov    esi,eax
+    168f:	lea    rax,[rip+0xa67]        # 20fd <_IO_stdin_used+0xfd>
+    1696:	mov    rdi,rax
+    1699:	mov    eax,0x0
+    169e:	call   1110 <printf@plt>
+    16a3:	mov    rax,QWORD PTR [rip+0x2966]        # 4010 <g_opening_balance>
+    16aa:	movq   xmm0,rax
+    16af:	lea    rax,[rip+0xa6a]        # 2120 <_IO_stdin_used+0x120>
+    16b6:	mov    rdi,rax
+    16b9:	mov    eax,0x1
+    16be:	call   1110 <printf@plt>
+    16c3:	mov    rax,QWORD PTR [rip+0x2966]        # 4030 <g_total_deposits>
+    16ca:	movq   xmm0,rax
+    16cf:	lea    rax,[rip+0xa72]        # 2148 <_IO_stdin_used+0x148>
+    16d6:	mov    rdi,rax
+    16d9:	mov    eax,0x1
+    16de:	call   1110 <printf@plt>
+    16e3:	mov    rax,QWORD PTR [rip+0x294e]        # 4038 <g_total_withdrawals>
+    16ea:	movq   xmm0,rax
+    16ef:	lea    rax,[rip+0xa7a]        # 2170 <_IO_stdin_used+0x170>
+    16f6:	mov    rdi,rax
+    16f9:	mov    eax,0x1
+    16fe:	call   1110 <printf@plt>
+    1703:	mov    rax,QWORD PTR [rbp-0x10]
+    1707:	movq   xmm0,rax
+    170c:	lea    rax,[rip+0xa85]        # 2198 <_IO_stdin_used+0x198>
+    1713:	mov    rdi,rax
+    1716:	mov    eax,0x1
+    171b:	call   1110 <printf@plt>
+    1720:	nop
+    1721:	leave
+    1722:	ret
+
+0000000000001723 <main>:
+    1723:	endbr64
+    1727:	push   rbp
+    1728:	mov    rbp,rsp
+    172b:	sub    rsp,0x20
+    172f:	mov    rax,QWORD PTR fs:0x28
+    1738:	mov    QWORD PTR [rbp-0x8],rax
+    173c:	xor    eax,eax
+    173e:	mov    DWORD PTR [rbp-0x14],0x0
+    1745:	mov    rax,QWORD PTR [rip+0x28cc]        # 4018 <g_bank_name>
+    174c:	mov    rsi,rax
+    174f:	lea    rax,[rip+0xa63]        # 21b9 <_IO_stdin_used+0x1b9>
+    1756:	mov    rdi,rax
+    1759:	mov    eax,0x0
+    175e:	call   1110 <printf@plt>
+    1763:	lea    rax,[rbp-0x14]
+    1767:	mov    rdi,rax
+    176a:	call   1229 <load_transactions>
+    176f:	mov    QWORD PTR [rbp-0x10],rax
+    1773:	cmp    QWORD PTR [rbp-0x10],0x0
+    1778:	jne    1790 <main+0x6d>
+    177a:	lea    rax,[rip+0xa55]        # 21d6 <_IO_stdin_used+0x1d6>
+    1781:	mov    rdi,rax
+    1784:	call   1130 <perror@plt>
+    1789:	mov    eax,0x1
+    178e:	jmp    17b7 <main+0x94>
+    1790:	mov    edx,DWORD PTR [rbp-0x14]
+    1793:	mov    rax,QWORD PTR [rbp-0x10]
+    1797:	mov    esi,edx
+    1799:	mov    rdi,rax
+    179c:	call   131b <process_transactions>
+    17a1:	call   15c9 <print_summary>
+    17a6:	mov    rax,QWORD PTR [rbp-0x10]
+    17aa:	mov    rdi,rax
+    17ad:	call   10c0 <free@plt>
+    17b2:	mov    eax,0x0
+    17b7:	mov    rdx,QWORD PTR [rbp-0x8]
+    17bb:	sub    rdx,QWORD PTR fs:0x28
+    17c4:	je     17cb <main+0xa8>
+    17c6:	call   1100 <__stack_chk_fail@plt>
+    17cb:	leave
+    17cc:	ret
+
+Disassembly of section .fini:
+
+00000000000017d0 <_fini>:
+    17d0:	endbr64
+    17d4:	sub    rsp,0x8
+    17d8:	add    rsp,0x8
+    17dc:	ret
+[exit status: 0]

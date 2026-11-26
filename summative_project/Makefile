@@ -27,7 +27,7 @@ env:
 	  echo; echo "\$$ gcc --version"; gcc --version | head -1; echo; echo "\$$ nasm -v"; nasm -v; \
 	  echo; echo "\$$ ld -v"; ld -v; echo; echo "\$$ python3 --version"; python3 --version; \
 	  echo; echo "\$$ gdb --version"; gdb --version | head -1; echo; echo "\$$ strace -V"; strace -V | head -1; \
-	  echo; echo "\$$ valgrind --version"; valgrind --version; echo; echo "\$$ ldd --version"; ldd --version | head -1; \
+	  echo; echo "\$$ valgrind --version"; valgrind --version; echo; echo "\$$ ldd --version"; ldd --version 2>/dev/null | head -1; \
 	  echo; echo "\$$ make --version"; make --version | head -1; } > evidence/environment.txt 2>&1
 
 evidence: env all

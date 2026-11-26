@@ -1,0 +1,97 @@
+==5633== Helgrind, a thread error detector
+==5633== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==5633== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==5633== Command: ./library --fast
+==5633== 
+Library Book Reservation System
+queue capacity=5, reservations=15, submit every 1s, process 3s, monitor every 4s  (--fast: real time /10, log shows simulated time)
+
+[t=+  0.2s][STAFF   ] queue EMPTY - staff waiting for reservations
+[t=+  1.2s][PRODUCER] submitted reservation #1  (book 11)   queue 1/5
+[t=+  1.2s][STAFF   ] took reservation #1  (book 11)      queue 0/5
+[t=+  2.2s][PRODUCER] submitted reservation #2  (book 18)   queue 1/5
+[t=+  3.2s][PRODUCER] submitted reservation #3  (book  5)   queue 2/5
+[t=+  4.2s][PRODUCER] submitted reservation #4  (book 12)   queue 3/5
+[t=+  4.3s][STAFF   ] reservation #1  (book 11) REJECTED   [processed 1/15]
+[t=+  4.3s][STAFF   ] took reservation #2  (book 18)      queue 2/5
+[t=+  4.3s][MONITOR ] submitted=4  processed=1  approved=0  rejected=1  queue=2/5
+[t=+  5.2s][PRODUCER] submitted reservation #5  (book 19)   queue 3/5
+[t=+  6.3s][PRODUCER] submitted reservation #6  (book  6)   queue 4/5
+[t=+  7.3s][PRODUCER] submitted reservation #7  (book 13)   queue 5/5
+[t=+  7.3s][STAFF   ] reservation #2  (book 18) APPROVED   [processed 2/15]
+[t=+  7.3s][STAFF   ] took reservation #3  (book  5)      queue 4/5
+[t=+  8.3s][PRODUCER] submitted reservation #8  (book 20)   queue 5/5
+[t=+  8.3s][MONITOR ] submitted=8  processed=2  approved=1  rejected=1  queue=5/5
+[t=+  9.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #9
+[t=+ 10.3s][STAFF   ] reservation #3  (book  5) REJECTED   [processed 3/15]
+[t=+ 10.3s][STAFF   ] took reservation #4  (book 12)      queue 4/5
+[t=+ 10.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 10.3s][PRODUCER] submitted reservation #9  (book  7)   queue 5/5
+[t=+ 11.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #10
+[t=+ 12.3s][MONITOR ] submitted=9  processed=3  approved=1  rejected=2  queue=5/5
+[t=+ 13.3s][STAFF   ] reservation #4  (book 12) APPROVED   [processed 4/15]
+[t=+ 13.3s][STAFF   ] took reservation #5  (book 19)      queue 4/5
+[t=+ 13.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 13.3s][PRODUCER] submitted reservation #10 (book 14)   queue 5/5
+[t=+ 14.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #11
+[t=+ 16.3s][STAFF   ] reservation #5  (book 19) REJECTED   [processed 5/15]
+[t=+ 16.3s][STAFF   ] took reservation #6  (book  6)      queue 4/5
+[t=+ 16.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 16.3s][PRODUCER] submitted reservation #11 (book  1)   queue 5/5
+[t=+ 16.3s][MONITOR ] submitted=11 processed=5  approved=2  rejected=3  queue=5/5
+[t=+ 17.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #12
+[t=+ 19.3s][STAFF   ] reservation #6  (book  6) APPROVED   [processed 6/15]
+[t=+ 19.3s][STAFF   ] took reservation #7  (book 13)      queue 4/5
+[t=+ 19.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 19.3s][PRODUCER] submitted reservation #12 (book  8)   queue 5/5
+[t=+ 20.3s][MONITOR ] submitted=12 processed=6  approved=3  rejected=3  queue=5/5
+[t=+ 20.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #13
+[t=+ 22.3s][STAFF   ] reservation #7  (book 13) REJECTED   [processed 7/15]
+[t=+ 22.3s][STAFF   ] took reservation #8  (book 20)      queue 4/5
+[t=+ 22.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 22.3s][PRODUCER] submitted reservation #13 (book 15)   queue 5/5
+[t=+ 23.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #14
+[t=+ 24.3s][MONITOR ] submitted=13 processed=7  approved=3  rejected=4  queue=5/5
+[t=+ 25.3s][STAFF   ] reservation #8  (book 20) APPROVED   [processed 8/15]
+[t=+ 25.3s][STAFF   ] took reservation #9  (book  7)      queue 4/5
+[t=+ 25.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 25.3s][PRODUCER] submitted reservation #14 (book  2)   queue 5/5
+[t=+ 26.3s][PRODUCER] queue FULL (5/5) - student waiting to submit #15
+[t=+ 28.3s][MONITOR ] submitted=14 processed=8  approved=4  rejected=4  queue=5/5
+[t=+ 28.3s][STAFF   ] reservation #9  (book  7) REJECTED   [processed 9/15]
+[t=+ 28.3s][STAFF   ] took reservation #10 (book 14)      queue 4/5
+[t=+ 28.3s][PRODUCER] space available (4/5) - student resumes
+[t=+ 28.3s][PRODUCER] submitted reservation #15 (book  9)   queue 5/5
+[t=+ 28.3s][PRODUCER] all 15 reservations submitted - producer exits
+[t=+ 31.3s][STAFF   ] reservation #10 (book 14) APPROVED   [processed 10/15]
+[t=+ 31.3s][STAFF   ] took reservation #11 (book  1)      queue 4/5
+[t=+ 32.3s][MONITOR ] submitted=15 processed=10 approved=5  rejected=5  queue=4/5
+[t=+ 34.3s][STAFF   ] reservation #11 (book  1) REJECTED   [processed 11/15]
+[t=+ 34.3s][STAFF   ] took reservation #12 (book  8)      queue 3/5
+[t=+ 36.3s][MONITOR ] submitted=15 processed=11 approved=5  rejected=6  queue=3/5
+[t=+ 37.3s][STAFF   ] reservation #12 (book  8) APPROVED   [processed 12/15]
+[t=+ 37.3s][STAFF   ] took reservation #13 (book 15)      queue 2/5
+[t=+ 40.3s][MONITOR ] submitted=15 processed=12 approved=6  rejected=6  queue=2/5
+[t=+ 40.4s][STAFF   ] reservation #13 (book 15) REJECTED   [processed 13/15]
+[t=+ 40.4s][STAFF   ] took reservation #14 (book  2)      queue 1/5
+[t=+ 43.4s][STAFF   ] reservation #14 (book  2) APPROVED   [processed 14/15]
+[t=+ 43.4s][STAFF   ] took reservation #15 (book  9)      queue 0/5
+[t=+ 44.3s][MONITOR ] submitted=15 processed=14 approved=7  rejected=7  queue=0/5
+[t=+ 46.4s][STAFF   ] reservation #15 (book  9) REJECTED   [processed 15/15]
+[t=+ 46.4s][STAFF   ] all reservations processed - staff exits
+[t=+ 46.4s][MONITOR ] FINAL  submitted=15 processed=15 approved=7  rejected=8  queue=0/5
+[t=+ 46.4s][MONITOR ] work complete - monitor exits
+
+===== Final Summary =====
+Total submitted : 15
+Total processed : 15
+Approved        : 7
+Rejected        : 8
+Queue remaining : 0
+Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+Program terminated successfully
+==5633== 
+==5633== Use --history-level=approx or =none to gain increased speed, at
+==5633== the cost of reduced accuracy of conflicting-access information
+==5633== For lists of detected and suppressed errors, rerun with: -s
+==5633== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 371 from 82)

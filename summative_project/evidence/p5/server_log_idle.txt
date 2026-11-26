@@ -1,0 +1,27 @@
+[2026-11-26 21:51:09.618] Loaded 15 registered student IDs from students.txt
+[2026-11-26 21:51:09.618] Registration storage /tmp/tmp.uCfhvnP1ED/registrations.txt reset
+[2026-11-26 21:51:09.618] Server listening on port 9311 (idle timeout 2 s, 3 events)
+
+=== Events at startup ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          0  -
+102   Cybersecurity Seminar           4          0  -
+103   Research Conference             6          0  -
+
+[2026-11-26 21:51:09.618] conn #1 connected from 127.0.0.1:36216
+[2026-11-26 21:51:09.618] Active clients: 1 [#1:(unauth)]
+[2026-11-26 21:51:09.618] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:09.619] Active clients: 0 []
+[2026-11-26 21:51:09.641] conn #2 connected from 127.0.0.1:36222
+[2026-11-26 21:51:09.641] Active clients: 1 [#2:(unauth)]
+[2026-11-26 21:51:11.689] conn #2 (unauthenticated) disconnected: idle timeout
+[2026-11-26 21:51:11.689] Active clients: 0 []
+[2026-11-26 21:51:11.694] Shutdown requested: closing listening socket and disconnecting clients
+
+=== Final registration table ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          0  -
+102   Cybersecurity Seminar           4          0  -
+103   Research Conference             6          0  -
+
+[2026-11-26 21:51:11.694] Server stopped cleanly

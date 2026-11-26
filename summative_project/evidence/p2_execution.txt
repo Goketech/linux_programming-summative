@@ -1,0 +1,61 @@
+### Build
+$ nasm -f elf64 -g -F dwarf sensor.asm -o sensor.o
+[exit status: 0]
+
+$ ld -o sensor sensor.o
+[exit status: 0]
+
+### 1. Specification-style example (valid + invalid records)
+$ cat -A sensor_readings.txt
+22$
+18$
+abc$
+30$
+105$
+25$
+[exit status: 0]
+
+$ ./sensor
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+[exit status: 0]
+
+### 2. File with empty lines, CRLF endings and out-of-range values
+$ cat -A sensor_readings.txt
+45^M$
+^M$
+100^M$
+101^M$
+xyz^M$
+^M$
+0^M$
+[exit status: 0]
+
+$ /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm/sensor
+Total records: 7
+Valid measurements: 3
+Invalid measurements: 4
+Sum of valid measurements: 145
+Minimum measurement: 0
+Maximum measurement: 100
+[exit status: 0]
+
+### 3. Empty file
+$ /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm/sensor
+Total records: 0
+Valid measurements: 0
+Invalid measurements: 0
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+[exit status: 0]
+
+### 4. Missing file
+$ /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm/sensor
+Error: cannot open sensor_readings.txt
+[exit status: 1]
+

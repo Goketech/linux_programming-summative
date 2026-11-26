@@ -1,0 +1,334 @@
+Project 5 demonstration - Thu Nov 26 21:51:02 UTC 2026
+
+==================== 1. Successful authentication (+ 3. display events) ====================
+$ ./client 127.0.0.1 9311 S1001
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1001!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          4
+  103   Research Conference             6          6
+
+Registration session closed. Goodbye, S1001.
+[exit 0]
+PASS: S1001 authenticates
+
+==================== 2. Failed authentication (unknown ID X9999) ====================
+$ ./client 127.0.0.1 9311 X9999
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication failed: unknown student ID 'X9999' (2 attempt(s) left)
+Disconnected.
+[exit 2]
+PASS: X9999 rejected
+
+==================== 2b. Interactive session: 2 wrong IDs then a right one (limited retry = 3) ====================
+$ printf "BAD1\nBAD2\nS1002\n1\n3\n4\n" | ./client 127.0.0.1 9311
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Enter your student ID: Authentication failed: unknown student ID 'BAD1' (2 attempt(s) left)
+Enter your student ID: Authentication failed: unknown student ID 'BAD2' (1 attempt(s) left)
+Enter your student ID: Authentication successful. Welcome, S1002!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          4
+  103   Research Conference             6          6
+
+[1] List events  [2] Register for an event  [3] My registrations  [4] Quit
+Choice: 
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          4
+  103   Research Conference             6          6
+
+[1] List events  [2] Register for an event  [3] My registrations  [4] Quit
+Choice: Your registrations: -
+[1] List events  [2] Register for an event  [3] My registrations  [4] Quit
+Choice: Registration session closed. Goodbye, S1002.
+
+==================== 2c. Three wrong IDs -> server closes the connection ====================
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Enter your student ID: Authentication failed: unknown student ID 'BAD1' (2 attempt(s) left)
+Enter your student ID: Authentication failed: unknown student ID 'BAD2' (1 attempt(s) left)
+Enter your student ID: Authentication failed: unknown student ID 'BAD3' - too many attempts, closing connection
+Disconnected.
+[exit 2]
+PASS: connection closed after 3 failures
+
+==================== 2d. Commands before AUTH are refused ====================
+$ python3 tests/proto.py raw 127.0.0.1 9311 LIST REGISTER 101 AUTH S1002 LIST QUIT
+<< OK WELCOME University Event Registration Server
+>> LIST
+<< ERR NOT_AUTHENTICATED send AUTH <student_id> first
+>> REGISTER 101
+<< ERR NOT_AUTHENTICATED send AUTH <student_id> first
+>> AUTH S1002
+<< OK AUTH S1002 authentication successful
+>> LIST
+<< OK EVENTS 3
+<< EVENT 101|AI Workshop|5|0|5
+<< EVENT 102|Cybersecurity Seminar|4|0|4
+<< EVENT 103|Research Conference|6|0|6
+<< END
+>> QUIT
+<< OK BYE S1002
+[exit 0]
+PASS: NOT_AUTHENTICATED enforced
+
+==================== 4. Successful registration (S1003 -> 103 Research Conference) ====================
+$ ./client 127.0.0.1 9311 S1003 103
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1003!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          4
+  103   Research Conference             6          6
+
+Registration successful: S1003 registered for Research Conference (seat 1 of 6)
+Registration session closed. Goodbye, S1003.
+[exit 0]
+PASS: S1003 registered for 103
+
+==================== 6. Duplicate registration (S1003 -> 103 again) ====================
+$ ./client 127.0.0.1 9311 S1003 103
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1003!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          4
+  103   Research Conference             6          5
+
+Registration failed - duplicate: S1003 is already registered for event 103 (Research Conference)
+Registration session closed. Goodbye, S1003.
+[exit 3]
+PASS: duplicate refused
+
+==================== 5. Full event: fill 102 Cybersecurity Seminar (capacity 4), then a 5th student ====================
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Registration successful: S1004 registered for Cybersecurity Seminar (seat 1 of 4)
+Registration session closed. Goodbye, S1004.
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Registration successful: S1005 registered for Cybersecurity Seminar (seat 2 of 4)
+Registration session closed. Goodbye, S1005.
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Registration successful: S1006 registered for Cybersecurity Seminar (seat 3 of 4)
+Registration session closed. Goodbye, S1006.
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Registration successful: S1007 registered for Cybersecurity Seminar (seat 4 of 4)
+Registration session closed. Goodbye, S1007.
+$ ./client 127.0.0.1 9311 S1008 102
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1008!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          0  (FULL)
+  103   Research Conference             6          5
+
+Registration failed - event unavailable: event 102 (Cybersecurity Seminar) is full (4 of 4 seats taken)
+Registration session closed. Goodbye, S1008.
+[exit 3]
+PASS: 5th registration for 102 refused (FULL)
+
+==================== 5b. Non-existent event ====================
+$ ./client 127.0.0.1 9311 S1008 999
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1008!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          0  (FULL)
+  103   Research Conference             6          5
+
+Registration failed - invalid event: event 999 does not exist
+Registration session closed. Goodbye, S1008.
+[exit 3]
+PASS: unknown event refused
+
+==================== 7. Concurrency: 12 clients connected simultaneously ====================
+Choice: Registration session closed. Goodbye, S1001.
+Choice: Registration session closed. Goodbye, S1002.
+Choice: Registration session closed. Goodbye, S1003.
+Choice: Registration session closed. Goodbye, S1004.
+Choice: Registration session closed. Goodbye, S1005.
+Choice: Registration session closed. Goodbye, S1006.
+Choice: Registration session closed. Goodbye, S1007.
+Choice: Registration session closed. Goodbye, S1008.
+Choice: Registration session closed. Goodbye, S1009.
+Choice: Registration session closed. Goodbye, S1010.
+Choice: Registration session closed. Goodbye, S1011.
+Choice: Registration session closed. Goodbye, S1012.
+[2026-11-26 21:51:02.935] Active clients: 12 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
+[2026-11-26 21:51:05.919] Active clients: 11 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002]
+[2026-11-26 21:51:05.921] Active clients: 10 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003]
+PASS: 12 goodbyes
+PASS: server saw >= 5 simultaneous clients
+
+==================== 9. Unexpected disconnect: client killed with SIGKILL mid-session ====================
+(client killed with kill -9)
+
+==================== 9b. Client that connects and closes without sending anything ====================
+$ python3 -c import socket; s=socket.create_connection(('127.0.0.1',9311)); s.close()
+[exit 0]
+
+==================== 9c. Server still serving after the disconnects ====================
+$ ./client 127.0.0.1 9311 S1013 101
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1013!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          5
+  102   Cybersecurity Seminar           4          0  (FULL)
+  103   Research Conference             6          5
+
+Registration successful: S1013 registered for AI Workshop (seat 1 of 5)
+Registration session closed. Goodbye, S1013.
+[exit 0]
+PASS: server logged the unexpected disconnect
+PASS: server still serves after disconnects
+
+==================== Graceful shutdown (SIGINT) with a client still connected ====================
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Enter your student ID: Authentication successful. Welcome, S1014!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          4
+  102   Cybersecurity Seminar           4          0  (FULL)
+  103   Research Conference             6          5
+
+[1] List events  [2] Register for an event  [3] My registrations  [4] Quit
+Choice: PASS: final table printed on shutdown
+PASS: server stopped cleanly
+
+==================== Persistence: restart WITHOUT -r, registrations are restored ====================
+$ cat /tmp/tmp.uCfhvnP1ED/registrations.txt
+103 S1003
+102 S1004
+102 S1005
+102 S1006
+102 S1007
+101 S1013
+[exit 0]
+$ ./client 127.0.0.1 9311 S1015
+Connected to 127.0.0.1:9311 - University Event Registration Server
+Authentication successful. Welcome, S1015!
+
+  ID    Event                    Capacity  Available
+  ----  ------------------------ -------- ----------
+  101   AI Workshop                     5          4
+  102   Cybersecurity Seminar           4          0  (FULL)
+  103   Research Conference             6          5
+
+Registration session closed. Goodbye, S1015.
+[exit 0]
+[2026-11-26 21:51:09.610] Loaded 15 registered student IDs from students.txt
+[2026-11-26 21:51:09.611] Restored 6 registrations from /tmp/tmp.uCfhvnP1ED/registrations.txt (0 invalid lines skipped)
+[2026-11-26 21:51:09.611] Server listening on port 9311 (idle timeout 120 s, 3 events)
+
+=== Events at startup ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          1  S1013
+102   Cybersecurity Seminar           4          4  S1004,S1005,S1006,S1007
+103   Research Conference             6          1  S1003
+
+[2026-11-26 21:51:09.611] conn #1 connected from 127.0.0.1:36192
+[2026-11-26 21:51:09.611] Active clients: 1 [#1:(unauth)]
+[2026-11-26 21:51:09.611] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:51:09.611] Active clients: 0 []
+[2026-11-26 21:51:09.612] conn #2 connected from 127.0.0.1:36200
+[2026-11-26 21:51:09.612] Active clients: 1 [#2:(unauth)]
+[2026-11-26 21:51:09.612] conn #2 AUTH OK as S1015
+[2026-11-26 21:51:09.612] Active clients: 1 [#2:S1015]
+[2026-11-26 21:51:09.613] conn #2 (S1015) disconnected: client sent QUIT
+[2026-11-26 21:51:09.613] Active clients: 0 []
+[2026-11-26 21:51:09.613] Shutdown requested: closing listening socket and disconnecting clients
+
+=== Final registration table ===
+ID    Event                    Capacity Registered  Students
+101   AI Workshop                     5          1  S1013
+102   Cybersecurity Seminar           4          4  S1004,S1005,S1006,S1007
+103   Research Conference             6          1  S1003
+
+[2026-11-26 21:51:09.613] Server stopped cleanly
+PASS: registrations restored after restart
+
+==================== Idle timeout (server started with -t 2) ====================
+$ python3 tests/proto.py idle 127.0.0.1 9311 2
+<< OK WELCOME University Event Registration Server
+.. staying silent (server idle timeout should fire in ~2s)
+<< ERR TIMEOUT idle for 2 s, closing connection   (after 2.0s)
+<< None  (None = server closed the socket)
+[exit 0]
+PASS: idle timeout fired
+
+==================== 8. Race test: 12 clients register for event 101 (capacity 5) at the same instant, 20 iterations ====================
+iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1004 S1007 S1012] -> PASS
+iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1006 S1009 S1010 S1012] -> PASS
+iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1003 S1006 S1009 S1011] -> PASS
+iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1010 S1011 S1012] -> PASS
+iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1007 S1011 S1012] -> PASS
+iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  6: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1008 S1009 S1011 S1012] -> PASS
+iteration  6 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  7: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1004 S1007 S1011 S1012] -> PASS
+iteration  7 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  8: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1007 S1009 S1010 S1011] -> PASS
+iteration  8 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  9: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1005 S1008 S1010 S1012] -> PASS
+iteration  9 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 10: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1006 S1007 S1008 S1011] -> PASS
+iteration 10 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 11: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1006 S1010 S1011 S1012] -> PASS
+iteration 11 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 12: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1005 S1007 S1011 S1012] -> PASS
+iteration 12 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 13: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1007 S1009 S1010] -> PASS
+iteration 13 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 14: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1006 S1010 S1012] -> PASS
+iteration 14 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 15: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1005 S1010 S1011] -> PASS
+iteration 15 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 16: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1008 S1009 S1010 S1012] -> PASS
+iteration 16 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 17: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1007 S1009 S1010 S1011 S1012] -> PASS
+iteration 17 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 18: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1010 S1012] -> PASS
+iteration 18 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 19: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1006 S1008 S1009 S1010 S1011] -> PASS
+iteration 19 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 20: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1008 S1009 S1010 S1011] -> PASS
+iteration 20 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+40/40 race checks passed
+PASS: race test 20/20 iterations: exactly 5 winners, last seat exactly 1 winner
+
+==================== ThreadSanitizer: race test against server_tsan (5 iterations) ====================
+iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
+iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
+iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1005 S1006 S1009 S1010 S1011] -> PASS
+iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1005 S1009 S1011] -> PASS
+iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1007 S1008 S1009 S1012] -> PASS
+iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+10/10 race checks passed
+ThreadSanitizer: no data races reported
+
+==================== SUMMARY ====================
+checks passed: 18  failed: 0

@@ -1,0 +1,272 @@
+for p in p1_elf p2_asm p3_pyext p4_threads p5_tcp; do make -C $p all || exit 1; done
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p1_elf'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p1_elf'
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm'
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext'
+python3 setup.py build_ext --inplace
+running build_ext
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext'
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p4_threads'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p4_threads'
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p5_tcp'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p5_tcp'
+make -C p1_elf test
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p1_elf'
+cc -Wall -Wextra -Werror -O0 -fno-inline -fsyntax-only program.c
+./program
+ALU Community Bank - transaction processing
+  #1001  DEPOSIT        500.00  -> balance   1500.00
+  #1002  WITHDRAWAL     200.00  -> balance   1300.00
+  #1003  DEPOSIT        250.75  -> balance   1550.75
+  #1004  WITHDRAWAL     150.25  -> balance   1400.50
+  #1005  DEPOSIT       1200.00  -> balance   2600.50
+  #1006  WITHDRAWAL    5000.00  REJECTED (insufficient funds)
+  #1007  DEPOSIT        300.00  -> balance   2900.50
+  #1008  WITHDRAWAL     400.00  -> balance   2500.50
+
+ALU Community Bank - Summary
+============================
+Transactions processed : 8
+Rejected withdrawals   : 1
+Opening balance        :    1000.00
+Total deposits         :    2250.75
+Total withdrawals      :     750.25
+Final balance          :    2500.50
+OK: program is stripped
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p1_elf'
+make -C p2_asm test
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm'
+bash tests/run_tests.sh
+---- 01_spec_example  (input:  2 2 \n 1 8 \n a b c \n 3 0 \n 1 0 5
+ \n 2 5 \n...)
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (01_spec_example)
+---- 02_crlf  (input:  2 2 \r \n 1 8 \r \n a b c \r \n 3 0 \r
+ \n 1 0 5 \r \n 2 5 \r \n...)
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (02_crlf)
+---- 03_empty_lines  (input:  \n 1 8 \n \n 3 0 \n \n...)
+Total records: 5
+Valid measurements: 2
+Invalid measurements: 3
+Sum of valid measurements: 48
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (03_empty_lines)
+---- 04_empty_file  (input: ...)
+Total records: 0
+Valid measurements: 0
+Invalid measurements: 0
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (04_empty_file)
+---- 05_all_invalid  (input:  a b c \n - 5 \n + 5 \n 3 . 5 \n 7
+ \n 7 \n 1 0 1 \n...)
+Total records: 7
+Valid measurements: 0
+Invalid measurements: 7
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (05_all_invalid)
+---- 06_boundaries  (input:  0 \n 1 0 0 \n 1 0 1 \n - 1 \n 1 0 0
+ 0 \n 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+ 9 9 9 9 9 9 \n...)
+Total records: 6
+Valid measurements: 2
+Invalid measurements: 4
+Sum of valid measurements: 100
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (06_boundaries)
+---- 07_no_trailing_nl  (input:  5 \n 1 0 \n 1 5...)
+Total records: 3
+Valid measurements: 3
+Invalid measurements: 0
+Sum of valid measurements: 30
+Minimum measurement: 5
+Maximum measurement: 15
+PASS (07_no_trailing_nl)
+---- 08_leading_zeros  (input:  0 0 7 \n 0 1 0 0 \n 0 0 0 \n 0 0 1
+ 0 1 \n...)
+Total records: 4
+Valid measurements: 3
+Invalid measurements: 1
+Sum of valid measurements: 107
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (08_leading_zeros)
+---- 09_single_newline  (input:  \n...)
+Total records: 1
+Valid measurements: 0
+Invalid measurements: 1
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (09_single_newline)
+---- 10_lone_cr  (input:  1 \r 2 \n 5 0 \r...)
+Total records: 2
+Valid measurements: 1
+Invalid measurements: 1
+Sum of valid measurements: 50
+Minimum measurement: 50
+Maximum measurement: 50
+PASS (10_lone_cr)
+---- 11_large_file (18316 bytes, 5000 lines)
+Total records: 5000
+Valid measurements: 3014
+Invalid measurements: 1986
+Sum of valid measurements: 149306
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (11_large_file)
+---- 12_missing_file
+stderr: Error: cannot open sensor_readings.txt
+exit status: 1
+PASS (12_missing_file)
+---- 13_read_error (sensor_readings.txt is a directory)
+stderr: Error: failed to read sensor_readings.txt
+exit status: 2
+PASS (13_read_error)
+---- 14_argv_file
+Total records: 6
+PASS (14_argv_file)
+
+RESULT: 14 passed, 0 failed
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p2_asm'
+make -C p3_pyext test
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext'
+python3 setup.py build_ext --inplace
+running build_ext
+python3 -X dev test_sensor_processor.py
+test_above_average_is_strict (__main__.Behaviour.test_above_average_is_strict) ... ok
+test_against_python_reference (__main__.Behaviour.test_against_python_reference) ... ok
+test_bool_accepted_as_number (__main__.Behaviour.test_bool_accepted_as_number) ... ok
+test_empty (__main__.Behaviour.test_empty) ... ok
+test_inclusive_bounds (__main__.Behaviour.test_inclusive_bounds) ... ok
+test_infinity_allowed (__main__.Behaviour.test_infinity_allowed) ... ok
+test_input_not_modified (__main__.Behaviour.test_input_not_modified) ... ok
+test_int_elements_return_floats (__main__.Behaviour.test_int_elements_return_floats) ... ok
+test_moving_average_drift (__main__.Behaviour.test_moving_average_drift) ... ok
+test_negative_numbers (__main__.Behaviour.test_negative_numbers) ... ok
+test_single_element (__main__.Behaviour.test_single_element) ... ok
+test_tuple_input (__main__.Behaviour.test_tuple_input) ... ok
+test_window_equals_length_and_one (__main__.Behaviour.test_window_equals_length_and_one) ... ok
+test_bad_range (__main__.InvalidInput.test_bad_range) ... ok
+test_bad_window (__main__.InvalidInput.test_bad_window) ... ok
+test_nan_rejected (__main__.InvalidInput.test_nan_rejected) ... ok
+test_non_numeric_elements (__main__.InvalidInput.test_non_numeric_elements) ... ok
+test_non_sequence_types (__main__.InvalidInput.test_non_sequence_types) ... ok
+test_wrong_argument_count (__main__.InvalidInput.test_wrong_argument_count) ... ok
+test_count (__main__.SpecExamples.test_count) ... ok
+test_filter (__main__.SpecExamples.test_filter) ... ok
+test_max_diff (__main__.SpecExamples.test_max_diff) ... ok
+test_moving_average (__main__.SpecExamples.test_moving_average) ... ok
+test_summary (__main__.SpecExamples.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.055s
+
+OK
+sensor_processor 1.0.0 loaded from /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext/sensor_processor.cpython-312-x86_64-linux-gnu.so
+
+--- Demonstration with the specification examples ---
+filter_readings([10.5, 25.0, 110.0, 35.5], 20.0, 40.0) = [25.0, 35.5]
+count_outliers([10.5, 25.0, 110.0, 35.5], 20.0, 40.0)  = 2
+moving_average([10.0, 20.0, 30.0, 40.0], 2)           = [15.0, 25.0, 35.0]
+maximum_difference([10, 25, 40, 15])                  = 30.0
+sensor_summary([10, 20, 30, 40])                      = {'samples': 4, 'minimum': 10.0, 'maximum': 40.0, 'average': 25.0, 'above_average': 2}
+sensor_summary((10.5, 25.0, 110.0, 35.5))  [tuple]    = {'samples': 4, 'minimum': 10.5, 'maximum': 110.0, 'average': 45.25, 'above_average': 1}
+
+--- Invalid input handling ---
+filter_readings('abc', 0, 10)                -> TypeError: data must be a list or tuple of numbers, not str
+count_outliers({'a': 1}, 0, 10)              -> TypeError: data must be a list or tuple of numbers, not dict
+sensor_summary(None)                         -> TypeError: data must be a list or tuple of numbers, not NoneType
+filter_readings([1, 'x', 3], 0, 10)          -> TypeError: element 1 must be int or float, not str
+filter_readings([1, 2], 50, 10)              -> ValueError: minimum (50) must not be greater than maximum (10)
+moving_average([1, 2, 3], 0)                 -> ValueError: window must be >= 1 (got 0)
+moving_average([1, 2, 3], 5)                 -> ValueError: window (5) must not be larger than the number of readings (3)
+moving_average([1, 2, 3], 2.0)               -> TypeError: window must be an int, not float
+maximum_difference([])                       -> ValueError: empty dataset
+sensor_summary([])                           -> ValueError: empty dataset
+count_outliers([1, float('nan')], 0, 5)      -> ValueError: element 1 is NaN
+
+--- Empty input ---
+filter_readings([], 0, 10) = []
+count_outliers([], 0, 10)  = 0
+
+--- Unit tests ---
+
+ALL TESTS PASSED (24 tests)
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext'
+make -C p4_threads test
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p4_threads'
+./library --fast | tail -8
+===== Final Summary =====
+Total submitted : 15
+Total processed : 15
+Approved        : 7
+Rejected        : 8
+Queue remaining : 0
+Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+Program terminated successfully
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p4_threads'
+make -C p5_tcp test
+make[1]: Entering directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p5_tcp'
+cc -Wall -Wextra -O1 -g -fsanitize=thread -pthread -o server_tsan server.c
+bash tests/demo.sh
+>> 1. Successful authentication (+ 3. display events)
+PASS: S1001 authenticates
+>> 2. Failed authentication (unknown ID X9999)
+PASS: X9999 rejected
+>> 2b. Interactive session: 2 wrong IDs then a right one (limited retry = 3)
+>> 2c. Three wrong IDs -> server closes the connection
+PASS: connection closed after 3 failures
+>> 2d. Commands before AUTH are refused
+PASS: NOT_AUTHENTICATED enforced
+>> 4. Successful registration (S1003 -> 103 Research Conference)
+PASS: S1003 registered for 103
+>> 6. Duplicate registration (S1003 -> 103 again)
+PASS: duplicate refused
+>> 5. Full event: fill 102 Cybersecurity Seminar (capacity 4), then a 5th student
+PASS: 5th registration for 102 refused (FULL)
+>> 5b. Non-existent event
+PASS: unknown event refused
+>> 7. Concurrency: 12 clients connected simultaneously
+PASS: 12 goodbyes
+PASS: server saw >= 5 simultaneous clients
+>> 9. Unexpected disconnect: client killed with SIGKILL mid-session
+>> 9b. Client that connects and closes without sending anything
+>> 9c. Server still serving after the disconnects
+PASS: server logged the unexpected disconnect
+PASS: server still serves after disconnects
+>> Graceful shutdown (SIGINT) with a client still connected
+PASS: final table printed on shutdown
+PASS: server stopped cleanly
+>> Persistence: restart WITHOUT -r, registrations are restored
+PASS: registrations restored after restart
+>> Idle timeout (server started with -t 2)
+PASS: idle timeout fired
+>> 8. Race test: 12 clients register for event 101 (capacity 5) at the same instant, 20 iterations
+PASS: race test 20/20 iterations: exactly 5 winners, last seat exactly 1 winner
+>> ThreadSanitizer: race test against server_tsan (5 iterations)
+ThreadSanitizer: no data races reported
+>> SUMMARY
+checks passed: 18  failed: 0
+make[1]: Leaving directory '/home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p5_tcp'

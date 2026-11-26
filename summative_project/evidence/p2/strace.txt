@@ -1,0 +1,31 @@
+execve("./sensor", ["./sensor"], 0x7ffddd4bac90 /* 117 vars */) = 0
+open("sensor_readings.txt", O_RDONLY)   = 3
+read(3, "22\n18\nabc\n30\n105\n25\n", 4096) = 20
+read(3, "", 4096)                       = 0
+close(3)                                = 0
+write(1, "Total records: ", 15Total records: )         = 15
+write(1, "6", 16)                        = 1
+write(1, "\n", 1
+)                       = 1
+write(1, "Valid measurements: ", 20Valid measurements: )    = 20
+write(1, "4", 14)                        = 1
+write(1, "\n", 1
+)                       = 1
+write(1, "Invalid measurements: ", 22Invalid measurements: )  = 22
+write(1, "2", 12)                        = 1
+write(1, "\n", 1
+)                       = 1
+write(1, "Sum of valid measurements: ", 27Sum of valid measurements: ) = 27
+write(1, "95", 295)                       = 2
+write(1, "\n", 1
+)                       = 1
+write(1, "Minimum measurement: ", 21Minimum measurement: )   = 21
+write(1, "18", 218)                       = 2
+write(1, "\n", 1
+)                       = 1
+write(1, "Maximum measurement: ", 21Maximum measurement: )   = 21
+write(1, "30", 230)                       = 2
+write(1, "\n", 1
+)                       = 1
+exit(0)                                 = ?
++++ exited with 0 +++

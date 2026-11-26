@@ -1,0 +1,108 @@
+---- 01_spec_example  (input:  2 2 \n 1 8 \n a b c \n 3 0 \n 1 0 5
+ \n 2 5 \n...)
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (01_spec_example)
+---- 02_crlf  (input:  2 2 \r \n 1 8 \r \n a b c \r \n 3 0 \r
+ \n 1 0 5 \r \n 2 5 \r \n...)
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (02_crlf)
+---- 03_empty_lines  (input:  \n 1 8 \n \n 3 0 \n \n...)
+Total records: 5
+Valid measurements: 2
+Invalid measurements: 3
+Sum of valid measurements: 48
+Minimum measurement: 18
+Maximum measurement: 30
+PASS (03_empty_lines)
+---- 04_empty_file  (input: ...)
+Total records: 0
+Valid measurements: 0
+Invalid measurements: 0
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (04_empty_file)
+---- 05_all_invalid  (input:  a b c \n - 5 \n + 5 \n 3 . 5 \n 7
+ \n 7 \n 1 0 1 \n...)
+Total records: 7
+Valid measurements: 0
+Invalid measurements: 7
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (05_all_invalid)
+---- 06_boundaries  (input:  0 \n 1 0 0 \n 1 0 1 \n - 1 \n 1 0 0
+ 0 \n 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+ 9 9 9 9 9 9 \n...)
+Total records: 6
+Valid measurements: 2
+Invalid measurements: 4
+Sum of valid measurements: 100
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (06_boundaries)
+---- 07_no_trailing_nl  (input:  5 \n 1 0 \n 1 5...)
+Total records: 3
+Valid measurements: 3
+Invalid measurements: 0
+Sum of valid measurements: 30
+Minimum measurement: 5
+Maximum measurement: 15
+PASS (07_no_trailing_nl)
+---- 08_leading_zeros  (input:  0 0 7 \n 0 1 0 0 \n 0 0 0 \n 0 0 1
+ 0 1 \n...)
+Total records: 4
+Valid measurements: 3
+Invalid measurements: 1
+Sum of valid measurements: 107
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (08_leading_zeros)
+---- 09_single_newline  (input:  \n...)
+Total records: 1
+Valid measurements: 0
+Invalid measurements: 1
+Sum of valid measurements: 0
+Minimum measurement: N/A
+Maximum measurement: N/A
+PASS (09_single_newline)
+---- 10_lone_cr  (input:  1 \r 2 \n 5 0 \r...)
+Total records: 2
+Valid measurements: 1
+Invalid measurements: 1
+Sum of valid measurements: 50
+Minimum measurement: 50
+Maximum measurement: 50
+PASS (10_lone_cr)
+---- 11_large_file (18316 bytes, 5000 lines)
+Total records: 5000
+Valid measurements: 3014
+Invalid measurements: 1986
+Sum of valid measurements: 149306
+Minimum measurement: 0
+Maximum measurement: 100
+PASS (11_large_file)
+---- 12_missing_file
+stderr: Error: cannot open sensor_readings.txt
+exit status: 1
+PASS (12_missing_file)
+---- 13_read_error (sensor_readings.txt is a directory)
+stderr: Error: failed to read sensor_readings.txt
+exit status: 2
+PASS (13_read_error)
+---- 14_argv_file
+Total records: 6
+PASS (14_argv_file)
+
+RESULT: 14 passed, 0 failed
+exit=0

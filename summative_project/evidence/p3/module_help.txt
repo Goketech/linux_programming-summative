@@ -1,0 +1,48 @@
+Help on module sensor_processor:
+
+NAME
+    sensor_processor - High-performance sensor data processing implemented in C.
+
+DESCRIPTION
+    Functions: filter_readings, count_outliers, moving_average,
+    maximum_difference, sensor_summary. All accept a list or tuple of numbers.
+
+FUNCTIONS
+    count_outliers(...)
+        count_outliers(data, minimum, maximum) -> int
+
+        Count readings < minimum or > maximum. O(n) time, O(1) space.
+
+    filter_readings(...)
+        filter_readings(data, minimum, maximum) -> list[float]
+
+        Return the readings within [minimum, maximum] (inclusive), in order.
+        data: list or tuple of int/float. Raises TypeError for bad types and
+        ValueError if minimum > maximum or a value is NaN. O(n).
+
+    maximum_difference(...)
+        maximum_difference(data) -> float
+
+        Return max(data) - min(data). Raises ValueError on an empty dataset.
+
+    moving_average(...)
+        moving_average(data, window) -> list[float]
+
+        Simple moving average over a sliding window; result length is
+        len(data) - window + 1. window must be an int with 1 <= window <= len(data).
+        O(n) using a running (compensated) window sum.
+
+    sensor_summary(...)
+        sensor_summary(data) -> dict
+
+        Return {'samples', 'minimum', 'maximum', 'average', 'above_average'}.
+        above_average counts readings strictly greater than the mean.
+        Raises ValueError on an empty dataset.
+
+VERSION
+    1.0.0
+
+FILE
+    /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext/sensor_processor.cpython-312-x86_64-linux-gnu.so
+
+

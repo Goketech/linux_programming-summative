@@ -1,0 +1,12 @@
+$ bash -c LD_DEBUG=bindings ./program 2>&1 >/dev/null | grep -E 'symbol `(printf|puts|calloc|free|strlen|putchar)' 
+      4095:	binding file /lib/x86_64-linux-gnu/libc.so.6 [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `free' [GLIBC_2.2.5]
+      4095:	binding file /lib/x86_64-linux-gnu/libc.so.6 [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `calloc' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `free' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `putchar' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `puts' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `strlen' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `printf' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `calloc' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `calloc' [GLIBC_2.2.5]
+      4095:	binding file ./program [0] to /lib/x86_64-linux-gnu/libc.so.6 [0]: normal symbol `free' [GLIBC_2.2.5]
+[exit status: 0]

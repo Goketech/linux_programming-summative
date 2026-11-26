@@ -1,0 +1,87 @@
+Library Book Reservation System
+queue capacity=5, reservations=15, submit every 1s, process 3s, monitor every 4s
+
+[t=+  0.0s][STAFF   ] queue EMPTY - staff waiting for reservations
+[t=+  1.0s][PRODUCER] submitted reservation #1  (book 11)   queue 1/5
+[t=+  1.0s][STAFF   ] took reservation #1  (book 11)      queue 0/5
+[t=+  2.0s][PRODUCER] submitted reservation #2  (book 18)   queue 1/5
+[t=+  3.0s][PRODUCER] submitted reservation #3  (book  5)   queue 2/5
+[t=+  4.0s][MONITOR ] submitted=3  processed=0  approved=0  rejected=0  queue=2/5
+[t=+  4.0s][STAFF   ] reservation #1  (book 11) REJECTED   [processed 1/15]
+[t=+  4.0s][STAFF   ] took reservation #2  (book 18)      queue 1/5
+[t=+  4.0s][PRODUCER] submitted reservation #4  (book 12)   queue 2/5
+[t=+  5.0s][PRODUCER] submitted reservation #5  (book 19)   queue 3/5
+[t=+  6.0s][PRODUCER] submitted reservation #6  (book  6)   queue 4/5
+[t=+  7.0s][STAFF   ] reservation #2  (book 18) APPROVED   [processed 2/15]
+[t=+  7.0s][STAFF   ] took reservation #3  (book  5)      queue 3/5
+[t=+  7.0s][PRODUCER] submitted reservation #7  (book 13)   queue 4/5
+[t=+  8.0s][MONITOR ] submitted=7  processed=2  approved=1  rejected=1  queue=4/5
+[t=+  8.0s][PRODUCER] submitted reservation #8  (book 20)   queue 5/5
+[t=+  9.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #9
+[t=+ 10.0s][STAFF   ] reservation #3  (book  5) REJECTED   [processed 3/15]
+[t=+ 10.0s][STAFF   ] took reservation #4  (book 12)      queue 4/5
+[t=+ 10.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 10.0s][PRODUCER] submitted reservation #9  (book  7)   queue 5/5
+[t=+ 11.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #10
+[t=+ 12.0s][MONITOR ] submitted=9  processed=3  approved=1  rejected=2  queue=5/5
+[t=+ 13.0s][STAFF   ] reservation #4  (book 12) APPROVED   [processed 4/15]
+[t=+ 13.0s][STAFF   ] took reservation #5  (book 19)      queue 4/5
+[t=+ 13.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 13.0s][PRODUCER] submitted reservation #10 (book 14)   queue 5/5
+[t=+ 14.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #11
+[t=+ 16.0s][MONITOR ] submitted=10 processed=4  approved=2  rejected=2  queue=5/5
+[t=+ 16.0s][STAFF   ] reservation #5  (book 19) REJECTED   [processed 5/15]
+[t=+ 16.0s][STAFF   ] took reservation #6  (book  6)      queue 4/5
+[t=+ 16.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 16.0s][PRODUCER] submitted reservation #11 (book  1)   queue 5/5
+[t=+ 17.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #12
+[t=+ 19.0s][STAFF   ] reservation #6  (book  6) APPROVED   [processed 6/15]
+[t=+ 19.0s][STAFF   ] took reservation #7  (book 13)      queue 4/5
+[t=+ 19.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 19.0s][PRODUCER] submitted reservation #12 (book  8)   queue 5/5
+[t=+ 20.0s][MONITOR ] submitted=12 processed=6  approved=3  rejected=3  queue=5/5
+[t=+ 20.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #13
+[t=+ 22.0s][STAFF   ] reservation #7  (book 13) REJECTED   [processed 7/15]
+[t=+ 22.0s][STAFF   ] took reservation #8  (book 20)      queue 4/5
+[t=+ 22.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 22.0s][PRODUCER] submitted reservation #13 (book 15)   queue 5/5
+[t=+ 23.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #14
+[t=+ 24.0s][MONITOR ] submitted=13 processed=7  approved=3  rejected=4  queue=5/5
+[t=+ 25.0s][STAFF   ] reservation #8  (book 20) APPROVED   [processed 8/15]
+[t=+ 25.0s][STAFF   ] took reservation #9  (book  7)      queue 4/5
+[t=+ 25.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 25.0s][PRODUCER] submitted reservation #14 (book  2)   queue 5/5
+[t=+ 26.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #15
+[t=+ 28.0s][MONITOR ] submitted=14 processed=8  approved=4  rejected=4  queue=5/5
+[t=+ 28.0s][STAFF   ] reservation #9  (book  7) REJECTED   [processed 9/15]
+[t=+ 28.0s][STAFF   ] took reservation #10 (book 14)      queue 4/5
+[t=+ 28.0s][PRODUCER] space available (4/5) - student resumes
+[t=+ 28.0s][PRODUCER] submitted reservation #15 (book  9)   queue 5/5
+[t=+ 28.0s][PRODUCER] all 15 reservations submitted - producer exits
+[t=+ 31.0s][STAFF   ] reservation #10 (book 14) APPROVED   [processed 10/15]
+[t=+ 31.0s][STAFF   ] took reservation #11 (book  1)      queue 4/5
+[t=+ 32.0s][MONITOR ] submitted=15 processed=10 approved=5  rejected=5  queue=4/5
+[t=+ 34.0s][STAFF   ] reservation #11 (book  1) REJECTED   [processed 11/15]
+[t=+ 34.0s][STAFF   ] took reservation #12 (book  8)      queue 3/5
+[t=+ 36.0s][MONITOR ] submitted=15 processed=11 approved=5  rejected=6  queue=3/5
+[t=+ 37.0s][STAFF   ] reservation #12 (book  8) APPROVED   [processed 12/15]
+[t=+ 37.0s][STAFF   ] took reservation #13 (book 15)      queue 2/5
+[t=+ 40.0s][MONITOR ] submitted=15 processed=12 approved=6  rejected=6  queue=2/5
+[t=+ 40.0s][STAFF   ] reservation #13 (book 15) REJECTED   [processed 13/15]
+[t=+ 40.0s][STAFF   ] took reservation #14 (book  2)      queue 1/5
+[t=+ 43.0s][STAFF   ] reservation #14 (book  2) APPROVED   [processed 14/15]
+[t=+ 43.0s][STAFF   ] took reservation #15 (book  9)      queue 0/5
+[t=+ 44.0s][MONITOR ] submitted=15 processed=14 approved=7  rejected=7  queue=0/5
+[t=+ 46.0s][STAFF   ] reservation #15 (book  9) REJECTED   [processed 15/15]
+[t=+ 46.0s][STAFF   ] all reservations processed - staff exits
+[t=+ 46.0s][MONITOR ] FINAL  submitted=15 processed=15 approved=7  rejected=8  queue=0/5
+[t=+ 46.0s][MONITOR ] work complete - monitor exits
+
+===== Final Summary =====
+Total submitted : 15
+Total processed : 15
+Approved        : 7
+Rejected        : 8
+Queue remaining : 0
+Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+Program terminated successfully

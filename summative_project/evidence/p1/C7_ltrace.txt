@@ -1,0 +1,76 @@
+$ ltrace -S -e calloc+free+printf+puts+strlen ./program
+SYS_brk(0)                                       = 0x556e3414c000
+SYS_mmap(0, 8192, 3, 34)                         = 0x7f89a78f9000
+SYS_access("/etc/ld.so.preload", 04)             = -2
+SYS_openat(0xffffff9c, 0x7f89a793138f, 0x80000, 0) = 3
+SYS_fstat(3, 0x7ffeaeb7a180)                     = 0
+SYS_mmap(0, 0x982c, 1, 2)                        = 0x7f89a78ef000
+SYS_close(3)                                     = 0
+SYS_openat(0xffffff9c, 0x7f89a78f9140, 0x80000, 0) = 3
+SYS_read(3, "\177ELF\002\001\001\003", 832)      = 832
+SYS_pread(3, 0x7ffeaeb79fd0, 784, 64)            = 784
+SYS_fstat(3, 0x7ffeaeb7a250)                     = 0
+SYS_pread(3, 0x7ffeaeb79ea0, 784, 64)            = 784
+SYS_mmap(0, 0x212d90, 1, 2050)                   = 0x7f89a7600000
+SYS_mmap(0x7f89a7628000, 0x189000, 5, 2066)      = 0x7f89a7628000
+SYS_mmap(0x7f89a77b1000, 0x4f000, 1, 2066)       = 0x7f89a77b1000
+SYS_mmap(0x7f89a7800000, 0x6000, 3, 2066)        = 0x7f89a7800000
+SYS_mmap(0x7f89a7806000, 0xcd90, 3, 50)          = 0x7f89a7806000
+SYS_close(3)                                     = 0
+SYS_mmap(0, 0x3000, 3, 34)                       = 0x7f89a78ec000
+SYS_arch_prctl(4098, 0x7f89a78ec740, 0xffff807658712f30, 34) = 0
+SYS_set_tid_address(0x7f89a78eca10, 0x7f89a78ec740, 0x7f89a793c0c8, 34) = 4136
+SYS_set_robust_list(0x7f89a78eca20, 24, 0x7f89a793c0c8, 34) = 0
+SYS_334(0x7f89a78ed060, 32, 0, 0x53053053)       = 0
+SYS_mprotect(0x7f89a7800000, 16384, 1)           = 0
+SYS_mprotect(0x556e23b26000, 4096, 1)            = 0
+SYS_mprotect(0x7f89a7939000, 8192, 1)            = 0
+SYS_prlimit64(0, 3, 0, 0x7ffeaeb7ada0)           = 0
+SYS_munmap(0x7f89a78ef000, 38956)                = 0
+program->printf("%s - transaction processing\n", "ALU Community Bank" <unfinished ...>
+SYS_fstat(1, 0x7ffeaeb7ac90)                     = 0
+SYS_318(0x7f89a780b178, 8, 1, 0xffffffff)        = 8
+SYS_brk(0)                                       = 0x556e3414c000
+SYS_brk(0x556e3416d000)                          = 0x556e3416d000
+<... printf resumed> )                           = 44
+program->calloc(8, 24)                           = 0x556e3414d2b0
+program->printf("  #%d  DEPOSIT     %9.2f  -> bal"..., 1001, 500.000000, 1500.000000) = 53
+program->printf("  #%d  WITHDRAWAL  %9.2f  -> bal"..., 1002, 200.000000, 1300.000000) = 53
+program->printf("  #%d  DEPOSIT     %9.2f  -> bal"..., 1003, 250.750000, 1550.750000) = 53
+program->printf("  #%d  WITHDRAWAL  %9.2f  -> bal"..., 1004, 150.250000, 1400.500000) = 53
+program->printf("  #%d  DEPOSIT     %9.2f  -> bal"..., 1005, 1200.000000, 2600.500000) = 53
+program->printf("  #%d  WITHDRAWAL  %9.2f  REJECT"..., 1006, 5000.000000) = 62
+program->printf("  #%d  DEPOSIT     %9.2f  -> bal"..., 1007, 300.000000, 2900.500000) = 53
+program->printf("  #%d  WITHDRAWAL  %9.2f  -> bal"..., 1008, 400.000000, 2500.500000) = 53
+program->strlen("ALU Community Bank")            = 18
+program->puts("")                                = 1
+program->printf("%s - Summary\n", "ALU Community Bank") = 29
+program->printf("Transactions processed : %d\n", 8) = 27
+program->printf("Rejected withdrawals   : %d\n", 1) = 27
+program->printf("Opening balance        : %10.2f\n"..., 1000.000000) = 36
+program->printf("Total deposits         : %10.2f\n"..., 2250.750000) = 36
+program->printf("Total withdrawals      : %10.2f\n"..., 750.250000) = 36
+program->printf("Final balance          : %10.2f\n"..., 2500.500000) = 36
+program->free(0x556e3414d2b0)                    = <void>
+SYS_write(1, "ALU Community Bank - transaction"..., 734ALU Community Bank - transaction processing
+  #1001  DEPOSIT        500.00  -> balance   1500.00
+  #1002  WITHDRAWAL     200.00  -> balance   1300.00
+  #1003  DEPOSIT        250.75  -> balance   1550.75
+  #1004  WITHDRAWAL     150.25  -> balance   1400.50
+  #1005  DEPOSIT       1200.00  -> balance   2600.50
+  #1006  WITHDRAWAL    5000.00  REJECTED (insufficient funds)
+  #1007  DEPOSIT        300.00  -> balance   2900.50
+  #1008  WITHDRAWAL     400.00  -> balance   2500.50
+
+ALU Community Bank - Summary
+============================
+Transactions processed : 8
+Rejected withdrawals   : 1
+Opening balance        :    1000.00
+Total deposits         :    2250.75
+Total withdrawals      :     750.25
+Final balance          :    2500.50
+) = 734
+SYS_exit_group(0 <no return ...>
++++ exited (status 0) +++
+[exit status: 0]

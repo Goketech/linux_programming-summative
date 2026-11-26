@@ -148,9 +148,20 @@ static PyObject *filter_readings(PyObject *self, PyObject *args)
         if (item_as_double(data, i, &v) < 0)
             goto error;
         if (v >= minimum && v <= maximum) {
-            PyObject *f = PyFloat_FromDouble(v);    /* new reference */
-            if (f == NULL)
-                goto error;
+            /* Floats are immutable, so an exact float can be shared: take a
+             * new reference to the SAME object instead of allocating a copy
+             * (saves one allocation per kept element). ints/bools are
+             * converted, because the result must contain floats. */
+            PyObject *item = PySequence_Fast_GET_ITEM(data, i);   /* borrowed */
+            PyObject *f;
+            if (PyFloat_CheckExact(item)) {
+                Py_INCREF(item);                    /* borrowed -> owned  */
+                f = item;
+            } else {
+                f = PyFloat_FromDouble(v);          /* new reference      */
+                if (f == NULL)
+                    goto error;
+            }
             int rc = PyList_Append(result, f);      /* Append INCREFs f ... */
             Py_DECREF(f);                           /* ... so drop ours     */
             if (rc < 0)
@@ -185,8 +196,9 @@ static PyObject *count_outliers(PyObject *self, PyObject *args)
         double v;
         if (item_as_double(data, i, &v) < 0)
             return NULL;
-        if (v < minimum || v > maximum)
-            outliers++;
+        /* branch-free: the comparison results (0/1) are added directly,
+         * avoiding branch mispredictions on unsorted data */
+        outliers += (Py_ssize_t)((v < minimum) | (v > maximum));
     }
     return PyLong_FromSsize_t(outliers);            /* new reference */
 }

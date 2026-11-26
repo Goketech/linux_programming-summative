@@ -1,0 +1,4 @@
+$ file -L program /lib/x86_64-linux-gnu/libc.so.6
+program:                         ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=9ad58e7c04eb287ef66bffc7c05636b61973a663, for GNU/Linux 3.2.0, stripped
+/lib/x86_64-linux-gnu/libc.so.6: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8cebda42d140fc2b09639f8b13a5d5f2e617ef09, for GNU/Linux 3.2.0, stripped
+[exit status: 0]

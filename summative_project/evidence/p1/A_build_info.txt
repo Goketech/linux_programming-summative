@@ -1,0 +1,32 @@
+$ file program program_debug program_unstripped
+program:            ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=9ad58e7c04eb287ef66bffc7c05636b61973a663, for GNU/Linux 3.2.0, stripped
+program_debug:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=e77aba0fbce424c78f21e1d649bb9d923d0854c7, for GNU/Linux 3.2.0, with debug_info, not stripped
+program_unstripped: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=9ad58e7c04eb287ef66bffc7c05636b61973a663, for GNU/Linux 3.2.0, not stripped
+
+$ ls -l program program_debug program_unstripped
+-rwxr-xr-x 1 runner runner 14488 Nov 26 21:50 program
+-rwxr-xr-x 1 runner runner 19696 Nov 26 21:50 program_debug
+-rwxr-xr-x 1 runner runner 16720 Nov 26 21:50 program_unstripped
+
+$ nm program
+nm: program: no symbols
+
+$ ./program
+ALU Community Bank - transaction processing
+  #1001  DEPOSIT        500.00  -> balance   1500.00
+  #1002  WITHDRAWAL     200.00  -> balance   1300.00
+  #1003  DEPOSIT        250.75  -> balance   1550.75
+  #1004  WITHDRAWAL     150.25  -> balance   1400.50
+  #1005  DEPOSIT       1200.00  -> balance   2600.50
+  #1006  WITHDRAWAL    5000.00  REJECTED (insufficient funds)
+  #1007  DEPOSIT        300.00  -> balance   2900.50
+  #1008  WITHDRAWAL     400.00  -> balance   2500.50
+
+ALU Community Bank - Summary
+============================
+Transactions processed : 8
+Rejected withdrawals   : 1
+Opening balance        :    1000.00
+Total deposits         :    2250.75
+Total withdrawals      :     750.25
+Final balance          :    2500.50

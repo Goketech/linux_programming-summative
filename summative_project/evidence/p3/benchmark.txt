@@ -1,0 +1,10 @@
+Python 3.12.3 on x86_64 (Linux), N = 1,000,000 floats, best of 5
+function                   C ext (ms)  Python (ms)   speed-up
+filter_readings                 25.92        40.43       1.6x
+count_outliers                  12.29        34.53       2.8x
+moving_average(w=50)            34.42        93.78       2.7x
+maximum_difference               3.73        16.35       4.4x
+sensor_summary                   6.71        58.65       8.7x
+
+moving_average on 20,000 floats, w=50: C O(n) 0.32 ms vs naive Python O(n*w) 9.91 ms -> 30.7x
+reference: built-in sum() over the same list: 4.81 ms

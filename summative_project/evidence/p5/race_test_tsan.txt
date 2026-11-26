@@ -1,0 +1,11 @@
+iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
+iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
+iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1005 S1006 S1009 S1010 S1011] -> PASS
+iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1005 S1009 S1011] -> PASS
+iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1007 S1008 S1009 S1012] -> PASS
+iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+10/10 race checks passed

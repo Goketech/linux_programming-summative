@@ -1,0 +1,9 @@
+run 1 exit=0
+run 2 exit=0
+run 3 exit=0
+../evidence/p4/repeat_run_1.txt:Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+../evidence/p4/repeat_run_1.txt:Program terminated successfully
+../evidence/p4/repeat_run_2.txt:Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+../evidence/p4/repeat_run_2.txt:Program terminated successfully
+../evidence/p4/repeat_run_3.txt:Invariant check : PASS (approved + rejected == processed == submitted == 15, expected approved = 7)
+../evidence/p4/repeat_run_3.txt:Program terminated successfully

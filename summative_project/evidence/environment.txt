@@ -1,0 +1,40 @@
+$ uname -a
+Linux runnervm0j63q 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+
+$ lscpu | head
+Architecture:                            x86_64
+CPU(s):                                  2
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      130%
+
+$ gcc --version
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+$ nasm -v
+NASM version 2.16.01
+
+$ ld -v
+GNU ld (GNU Binutils for Ubuntu) 2.42
+
+$ python3 --version
+Python 3.12.3
+
+$ gdb --version
+GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+
+$ strace -V
+strace -- version 6.8
+
+$ valgrind --version
+valgrind-3.22.0
+
+$ ldd --version
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+/usr/bin/ldd: line 41: printf: write error: Broken pipe
+/usr/bin/ldd: line 43: printf: write error: Broken pipe
+
+$ make --version
+GNU Make 4.3

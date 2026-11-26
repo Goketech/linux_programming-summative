@@ -1,0 +1,20 @@
+$ bash -c strace -o ../evidence/p1/C2_strace_pipe_raw.txt ./program | cat
+ALU Community Bank - transaction processing
+  #1001  DEPOSIT        500.00  -> balance   1500.00
+  #1002  WITHDRAWAL     200.00  -> balance   1300.00
+  #1003  DEPOSIT        250.75  -> balance   1550.75
+  #1004  WITHDRAWAL     150.25  -> balance   1400.50
+  #1005  DEPOSIT       1200.00  -> balance   2600.50
+  #1006  WITHDRAWAL    5000.00  REJECTED (insufficient funds)
+  #1007  DEPOSIT        300.00  -> balance   2900.50
+  #1008  WITHDRAWAL     400.00  -> balance   2500.50
+
+ALU Community Bank - Summary
+============================
+Transactions processed : 8
+Rejected withdrawals   : 1
+Opening balance        :    1000.00
+Total deposits         :    2250.75
+Total withdrawals      :     750.25
+Final balance          :    2500.50
+[exit status: 0]

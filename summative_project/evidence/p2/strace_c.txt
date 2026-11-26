@@ -1,0 +1,15 @@
+Total records: 6
+Valid measurements: 4
+Invalid measurements: 2
+Sum of valid measurements: 95
+Minimum measurement: 18
+Maximum measurement: 30
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 54.55    0.000144         144         1           execve
+ 37.88    0.000100           5        18           write
+  3.79    0.000010           5         2           read
+  2.27    0.000006           6         1           open
+  1.52    0.000004           4         1           close
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000264          11        23           total
