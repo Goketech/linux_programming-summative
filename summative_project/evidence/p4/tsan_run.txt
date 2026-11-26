@@ -15,8 +15,8 @@ queue capacity=5, reservations=15, submit every 1s, process 3s, monitor every 4s
 [t=+  7.0s][STAFF   ] reservation #2  (book 18) APPROVED   [processed 2/15]
 [t=+  7.0s][STAFF   ] took reservation #3  (book  5)      queue 3/5
 [t=+  7.0s][PRODUCER] submitted reservation #7  (book 13)   queue 4/5
+[t=+  8.0s][MONITOR ] submitted=7  processed=2  approved=1  rejected=1  queue=4/5
 [t=+  8.0s][PRODUCER] submitted reservation #8  (book 20)   queue 5/5
-[t=+  8.0s][MONITOR ] submitted=8  processed=2  approved=1  rejected=1  queue=5/5
 [t=+  9.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #9
 [t=+ 10.0s][STAFF   ] reservation #3  (book  5) REJECTED   [processed 3/15]
 [t=+ 10.0s][STAFF   ] took reservation #4  (book 12)      queue 4/5
@@ -29,9 +29,9 @@ queue capacity=5, reservations=15, submit every 1s, process 3s, monitor every 4s
 [t=+ 13.0s][PRODUCER] space available (4/5) - student resumes
 [t=+ 13.0s][PRODUCER] submitted reservation #10 (book 14)   queue 5/5
 [t=+ 14.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #11
+[t=+ 16.0s][MONITOR ] submitted=10 processed=4  approved=2  rejected=2  queue=5/5
 [t=+ 16.0s][STAFF   ] reservation #5  (book 19) REJECTED   [processed 5/15]
 [t=+ 16.0s][STAFF   ] took reservation #6  (book  6)      queue 4/5
-[t=+ 16.0s][MONITOR ] submitted=10 processed=5  approved=2  rejected=3  queue=4/5
 [t=+ 16.0s][PRODUCER] space available (4/5) - student resumes
 [t=+ 16.0s][PRODUCER] submitted reservation #11 (book  1)   queue 5/5
 [t=+ 17.0s][PRODUCER] queue FULL (5/5) - student waiting to submit #12

@@ -86,9 +86,10 @@ section at a time (press Enter to advance).
 
 **[SHOW]** `python3 benchmark.py`
 
-> On one million readings, the C versions are many times faster than pure
-> Python, because the loop runs as machine code on C doubles with no
-> interpreter overhead per element.
+> On one million readings the C versions are between three and eleven times
+> faster than the same algorithms in pure Python, and moving_average is
+> thirty times faster than the naive version, because the loop runs as
+> machine code on C doubles with no interpreter overhead per element.
 
 ## 4:45 – 6:15 · Project 4, Multithreading (~195 words)
 **[SHOW]** `./library --fast` (or play the real-time run sped up). Pause on the "queue FULL" and "space available" lines.

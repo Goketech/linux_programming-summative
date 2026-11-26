@@ -24,7 +24,7 @@ test_moving_average (__main__.SpecExamples.test_moving_average) ... ok
 test_summary (__main__.SpecExamples.test_summary) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.055s
+Ran 24 tests in 0.061s
 
 OK
 sensor_processor 1.0.0 loaded from /home/runner/work/linux-programming-summative/linux-programming-summative/summative_project/p3_pyext/sensor_processor.cpython-312-x86_64-linux-gnu.so

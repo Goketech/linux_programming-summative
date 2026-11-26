@@ -119,9 +119,27 @@ next to the Python-object access.
 
 ## Performance
 `python3 benchmark.py` compares each function with a pure-Python version of
-the same algorithm on 1,000,000 floats. The real numbers are in
-`evidence/p3/benchmark.txt` (and in the report). The C version is faster
-because:
+the same algorithm on 1,000,000 floats (`evidence/p3/benchmark.txt`, Ubuntu
+24.04, Python 3.12, Xeon Platinum 8573C):
+
+```
+function                   C ext (ms)  Python (ms)   speed-up
+filter_readings                 14.53        40.78       2.8x
+count_outliers                   3.27        34.78      10.7x
+moving_average(w=50)            35.10       106.20       3.0x
+maximum_difference               3.33        20.58       6.2x
+sensor_summary                   7.35        58.49       8.0x
+
+moving_average on 20,000 floats, w=50: C O(n) 0.41 ms vs naive Python O(n*w) 13.10 ms -> 31.8x
+```
+Two micro-optimisations helped. `filter_readings` returns the *same*
+(immutable) float objects instead of allocating copies (`Py_INCREF`, no
+`PyFloat_FromDouble`), and `count_outliers` counts without branches
+(`outliers += (v < lo) | (v > hi)`). On an earlier run without them the
+speed-ups were 1.6× and 2.8×. `moving_average` gains least because it must
+allocate one new float per output element, and that allocation dominates.
+
+The C version is faster because:
 * there is no bytecode dispatch per element: the loop is compiled machine
   code;
 * there is no per-element boxing or unboxing of intermediate results

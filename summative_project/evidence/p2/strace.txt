@@ -1,4 +1,4 @@
-execve("./sensor", ["./sensor"], 0x7ffddd4bac90 /* 117 vars */) = 0
+execve("./sensor", ["./sensor"], 0x7ffe38383000 /* 117 vars */) = 0
 open("sensor_readings.txt", O_RDONLY)   = 3
 read(3, "22\n18\nabc\n30\n105\n25\n", 4096) = 20
 read(3, "", 4096)                       = 0

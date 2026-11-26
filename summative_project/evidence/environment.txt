@@ -7,8 +7,7 @@ PRETTY_NAME="Ubuntu 24.04.5 LTS"
 $ lscpu | head
 Architecture:                            x86_64
 CPU(s):                                  2
-Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
-CPU(s) scaling MHz:                      130%
+Model name:                              AMD EPYC 7763 64-Core Processor
 
 $ gcc --version
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
@@ -33,8 +32,6 @@ valgrind-3.22.0
 
 $ ldd --version
 ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
-/usr/bin/ldd: line 41: printf: write error: Broken pipe
-/usr/bin/ldd: line 43: printf: write error: Broken pipe
 
 $ make --version
 GNU Make 4.3

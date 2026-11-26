@@ -1,4 +1,4 @@
-Project 5 demonstration - Thu Nov 26 21:51:02 UTC 2026
+Project 5 demonstration - Thu Nov 26 21:54:46 UTC 2026
 
 ==================== 1. Successful authentication (+ 3. display events) ====================
 $ ./client 127.0.0.1 9311 S1001
@@ -167,9 +167,9 @@ Choice: Registration session closed. Goodbye, S1009.
 Choice: Registration session closed. Goodbye, S1010.
 Choice: Registration session closed. Goodbye, S1011.
 Choice: Registration session closed. Goodbye, S1012.
-[2026-11-26 21:51:02.935] Active clients: 12 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002 #15:S1001]
-[2026-11-26 21:51:05.919] Active clients: 11 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003 #16:S1002]
-[2026-11-26 21:51:05.921] Active clients: 10 [#26:S1012 #25:S1008 #24:S1010 #23:S1009 #22:S1011 #21:S1007 #20:S1006 #19:S1005 #18:S1004 #17:S1003]
+[2026-11-26 21:54:46.889] Active clients: 12 [#26:S1011 #25:S1012 #24:S1009 #23:S1010 #22:S1002 #21:S1007 #20:S1008 #19:S1006 #18:S1005 #17:S1004 #16:S1003 #15:S1001]
+[2026-11-26 21:54:49.873] Active clients: 11 [#26:S1011 #25:S1012 #24:S1009 #23:S1010 #22:S1002 #21:S1007 #20:S1008 #19:S1006 #18:S1005 #17:S1004 #16:S1003]
+[2026-11-26 21:54:49.874] Active clients: 10 [#26:S1011 #25:S1012 #24:S1009 #23:S1010 #21:S1007 #20:S1008 #19:S1006 #18:S1005 #17:S1004 #16:S1003]
 PASS: 12 goodbyes
 PASS: server saw >= 5 simultaneous clients
 
@@ -212,7 +212,7 @@ Choice: PASS: final table printed on shutdown
 PASS: server stopped cleanly
 
 ==================== Persistence: restart WITHOUT -r, registrations are restored ====================
-$ cat /tmp/tmp.uCfhvnP1ED/registrations.txt
+$ cat /tmp/tmp.NZtumufbho/registrations.txt
 103 S1003
 102 S1004
 102 S1005
@@ -232,9 +232,9 @@ Authentication successful. Welcome, S1015!
 
 Registration session closed. Goodbye, S1015.
 [exit 0]
-[2026-11-26 21:51:09.610] Loaded 15 registered student IDs from students.txt
-[2026-11-26 21:51:09.611] Restored 6 registrations from /tmp/tmp.uCfhvnP1ED/registrations.txt (0 invalid lines skipped)
-[2026-11-26 21:51:09.611] Server listening on port 9311 (idle timeout 120 s, 3 events)
+[2026-11-26 21:54:53.570] Loaded 15 registered student IDs from students.txt
+[2026-11-26 21:54:53.570] Restored 6 registrations from /tmp/tmp.NZtumufbho/registrations.txt (0 invalid lines skipped)
+[2026-11-26 21:54:53.570] Server listening on port 9311 (idle timeout 120 s, 3 events)
 
 === Events at startup ===
 ID    Event                    Capacity Registered  Students
@@ -242,17 +242,17 @@ ID    Event                    Capacity Registered  Students
 102   Cybersecurity Seminar           4          4  S1004,S1005,S1006,S1007
 103   Research Conference             6          1  S1003
 
-[2026-11-26 21:51:09.611] conn #1 connected from 127.0.0.1:36192
-[2026-11-26 21:51:09.611] Active clients: 1 [#1:(unauth)]
-[2026-11-26 21:51:09.611] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
-[2026-11-26 21:51:09.611] Active clients: 0 []
-[2026-11-26 21:51:09.612] conn #2 connected from 127.0.0.1:36200
-[2026-11-26 21:51:09.612] Active clients: 1 [#2:(unauth)]
-[2026-11-26 21:51:09.612] conn #2 AUTH OK as S1015
-[2026-11-26 21:51:09.612] Active clients: 1 [#2:S1015]
-[2026-11-26 21:51:09.613] conn #2 (S1015) disconnected: client sent QUIT
-[2026-11-26 21:51:09.613] Active clients: 0 []
-[2026-11-26 21:51:09.613] Shutdown requested: closing listening socket and disconnecting clients
+[2026-11-26 21:54:53.571] conn #1 connected from 127.0.0.1:57524
+[2026-11-26 21:54:53.571] Active clients: 1 [#1:(unauth)]
+[2026-11-26 21:54:53.571] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:54:53.571] Active clients: 0 []
+[2026-11-26 21:54:53.573] conn #2 connected from 127.0.0.1:57532
+[2026-11-26 21:54:53.573] Active clients: 1 [#2:(unauth)]
+[2026-11-26 21:54:53.573] conn #2 AUTH OK as S1015
+[2026-11-26 21:54:53.573] Active clients: 1 [#2:S1015]
+[2026-11-26 21:54:53.573] conn #2 (S1015) disconnected: client sent QUIT
+[2026-11-26 21:54:53.573] Active clients: 0 []
+[2026-11-26 21:54:53.573] Shutdown requested: closing listening socket and disconnecting clients
 
 === Final registration table ===
 ID    Event                    Capacity Registered  Students
@@ -260,7 +260,7 @@ ID    Event                    Capacity Registered  Students
 102   Cybersecurity Seminar           4          4  S1004,S1005,S1006,S1007
 103   Research Conference             6          1  S1003
 
-[2026-11-26 21:51:09.613] Server stopped cleanly
+[2026-11-26 21:54:53.573] Server stopped cleanly
 PASS: registrations restored after restart
 
 ==================== Idle timeout (server started with -t 2) ====================
@@ -273,60 +273,60 @@ $ python3 tests/proto.py idle 127.0.0.1 9311 2
 PASS: idle timeout fired
 
 ==================== 8. Race test: 12 clients register for event 101 (capacity 5) at the same instant, 20 iterations ====================
-iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1004 S1007 S1012] -> PASS
+iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1003 S1005 S1006 S1011] -> PASS
 iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1006 S1009 S1010 S1012] -> PASS
-iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1003 S1006 S1009 S1011] -> PASS
-iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1010 S1011 S1012] -> PASS
-iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1007 S1011 S1012] -> PASS
+iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1003 S1005 S1006 S1012] -> PASS
+iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1005 S1007 S1010 S1012] -> PASS
+iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1004 S1006 S1008 S1012] -> PASS
+iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1006 S1007 S1011] -> PASS
 iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  6: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1008 S1009 S1011 S1012] -> PASS
+iteration  6: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1004 S1006 S1009 S1010] -> PASS
 iteration  6 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration  7: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1004 S1007 S1011 S1012] -> PASS
-iteration  7 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration  8: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1007 S1009 S1010 S1011] -> PASS
+iteration  7: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1003 S1005 S1008 S1011] -> PASS
+iteration  7 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  8: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1006 S1007 S1008 S1012] -> PASS
 iteration  8 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  9: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1005 S1008 S1010 S1012] -> PASS
-iteration  9 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration 10: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1006 S1007 S1008 S1011] -> PASS
+iteration  9: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1008 S1009 S1010] -> PASS
+iteration  9 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 10: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1004 S1007 S1008 S1011] -> PASS
 iteration 10 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 11: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1006 S1010 S1011 S1012] -> PASS
+iteration 11: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1007 S1008 S1010 S1012] -> PASS
 iteration 11 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 12: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1005 S1007 S1011 S1012] -> PASS
-iteration 12 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration 13: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1007 S1009 S1010] -> PASS
-iteration 13 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 14: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1006 S1010 S1012] -> PASS
+iteration 12: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1005 S1008 S1009 S1011] -> PASS
+iteration 12 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration 13: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1003 S1005 S1010 S1012] -> PASS
+iteration 13 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 14: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1002 S1004 S1009 S1010 S1011] -> PASS
 iteration 14 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 15: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1005 S1010 S1011] -> PASS
-iteration 15 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 16: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1008 S1009 S1010 S1012] -> PASS
+iteration 15: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1009] -> PASS
+iteration 15 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 16: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1004 S1005 S1012] -> PASS
 iteration 16 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration 17: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1007 S1009 S1010 S1011 S1012] -> PASS
+iteration 17: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1005 S1007 S1008 S1009 S1012] -> PASS
 iteration 17 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration 18: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1010 S1012] -> PASS
+iteration 18: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1004 S1010 S1011 S1012] -> PASS
 iteration 18 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 19: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1006 S1008 S1009 S1010 S1011] -> PASS
-iteration 19 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration 20: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1008 S1009 S1010 S1011] -> PASS
+iteration 19: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1005 S1006 S1008] -> PASS
+iteration 19 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration 20: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1006 S1008 S1011 S1012] -> PASS
 iteration 20 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
 40/40 race checks passed
 PASS: race test 20/20 iterations: exactly 5 winners, last seat exactly 1 winner
 
 ==================== ThreadSanitizer: race test against server_tsan (5 iterations) ====================
-iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
-iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1007 S1008 S1012] -> PASS
-iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
-iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1005 S1006 S1009 S1010 S1011] -> PASS
+iteration  1: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1002 S1008 S1010 S1012] -> PASS
+iteration  1 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
+iteration  2: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1005 S1006 S1011 S1012] -> PASS
+iteration  2 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  3: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1001 S1003 S1005 S1006 S1012] -> PASS
 iteration  3 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1004 S1005 S1009 S1011] -> PASS
+iteration  4: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1005 S1006 S1007 S1012] -> PASS
 iteration  4 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
-iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1003 S1007 S1008 S1009 S1012] -> PASS
-iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1005] -> PASS
+iteration  5: clients=12 OK=5 ERR_FULL=7 server_count=5 winners=[S1004 S1008 S1009 S1011 S1012] -> PASS
+iteration  5 (last seat): clients=2 OK=1 ERR_FULL=1 server_count=4 winners=[S1004] -> PASS
 10/10 race checks passed
 ThreadSanitizer: no data races reported
 

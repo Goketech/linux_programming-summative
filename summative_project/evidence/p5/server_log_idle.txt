@@ -1,6 +1,6 @@
-[2026-11-26 21:51:09.618] Loaded 15 registered student IDs from students.txt
-[2026-11-26 21:51:09.618] Registration storage /tmp/tmp.uCfhvnP1ED/registrations.txt reset
-[2026-11-26 21:51:09.618] Server listening on port 9311 (idle timeout 2 s, 3 events)
+[2026-11-26 21:54:53.579] Loaded 15 registered student IDs from students.txt
+[2026-11-26 21:54:53.579] Registration storage /tmp/tmp.NZtumufbho/registrations.txt reset
+[2026-11-26 21:54:53.579] Server listening on port 9311 (idle timeout 2 s, 3 events)
 
 === Events at startup ===
 ID    Event                    Capacity Registered  Students
@@ -8,15 +8,15 @@ ID    Event                    Capacity Registered  Students
 102   Cybersecurity Seminar           4          0  -
 103   Research Conference             6          0  -
 
-[2026-11-26 21:51:09.618] conn #1 connected from 127.0.0.1:36216
-[2026-11-26 21:51:09.618] Active clients: 1 [#1:(unauth)]
-[2026-11-26 21:51:09.618] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
-[2026-11-26 21:51:09.619] Active clients: 0 []
-[2026-11-26 21:51:09.641] conn #2 connected from 127.0.0.1:36222
-[2026-11-26 21:51:09.641] Active clients: 1 [#2:(unauth)]
-[2026-11-26 21:51:11.689] conn #2 (unauthenticated) disconnected: idle timeout
-[2026-11-26 21:51:11.689] Active clients: 0 []
-[2026-11-26 21:51:11.694] Shutdown requested: closing listening socket and disconnecting clients
+[2026-11-26 21:54:53.580] conn #1 connected from 127.0.0.1:57546
+[2026-11-26 21:54:53.580] Active clients: 1 [#1:(unauth)]
+[2026-11-26 21:54:53.580] conn #1 (unauthenticated) disconnected: connection closed by peer (unexpected disconnect)
+[2026-11-26 21:54:53.580] Active clients: 0 []
+[2026-11-26 21:54:53.603] conn #2 connected from 127.0.0.1:57554
+[2026-11-26 21:54:53.603] Active clients: 1 [#2:(unauth)]
+[2026-11-26 21:54:55.607] conn #2 (unauthenticated) disconnected: idle timeout
+[2026-11-26 21:54:55.607] Active clients: 0 []
+[2026-11-26 21:54:55.612] Shutdown requested: closing listening socket and disconnecting clients
 
 === Final registration table ===
 ID    Event                    Capacity Registered  Students
@@ -24,4 +24,4 @@ ID    Event                    Capacity Registered  Students
 102   Cybersecurity Seminar           4          0  -
 103   Research Conference             6          0  -
 
-[2026-11-26 21:51:11.694] Server stopped cleanly
+[2026-11-26 21:54:55.613] Server stopped cleanly

@@ -36,7 +36,6 @@ evidence: env all
 	$(MAKE) -C p3_pyext evidence
 	$(MAKE) -C p5_tcp evidence
 	$(MAKE) -C p4_threads evidence
-	{ echo "\$$ make clean && make all && make test"; } > evidence/clean_build_note.txt
 
 report:
 	bash report/build_report.sh
@@ -46,7 +45,7 @@ zip:
 	cd .. && zip -r summative_project/summative_project_source.zip summative_project \
 	   -x '*/build/*' '*.o' '*.so' '*__pycache__*' '*/server' '*/client' '*/server_tsan' \
 	      '*/library' '*/library_tsan' '*/sensor' '*/program_unstripped' '*.zip' '*/registrations.txt' \
-	      '*/report/_build/*'
+	      '*/report/_build/*' '*.DS_Store'
 
 clean:
 	for p in $(PROJECTS); do $(MAKE) -C $$p clean; done
