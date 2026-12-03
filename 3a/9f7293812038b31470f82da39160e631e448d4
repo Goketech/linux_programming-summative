@@ -1,0 +1,19 @@
+README.md
+  s_c08a8814ded5c5::t_1b1e48844aec7a 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "3a9f7293812038b31470f82da39160e631e448d4",
+  "prompts": {},
+  "sessions": {
+    "s_c08a8814ded5c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "adfaff89-d346-4a0d-946f-d922a278b7f8",
+        "model": "unknown"
+      },
+      "human_author": "Modupe Akanni <modupe775@gmail.com>"
+    }
+  }
+}
