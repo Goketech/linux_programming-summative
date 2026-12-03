@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "71c62a46e5994c8a341b13eebc8c02bae94b1baa",
+  "prompts": {},
+  "humans": {
+    "h_00951db86aaac4": {
+      "author": "Modupe Akanni <modupe775@gmail.com>"
+    }
+  }
+}
