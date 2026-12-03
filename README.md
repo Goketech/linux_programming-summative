@@ -32,8 +32,3 @@ make test    # run all tests
 make clean   # remove build files
 ```
 
-## Other folders
-
-- `summative_project/report/` – the written report (PDF and DOCX)
-- `summative_project/evidence/` – logs and screenshots from the test runs
-- `summative_project/presentation/` – presentation script and demo commands
